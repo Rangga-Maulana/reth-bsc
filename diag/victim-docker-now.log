@@ -1,0 +1,50 @@
+[2m2026-08-25T14:38:36.645017Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:38:39.644675Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:38:42.644798Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:38:45.645041Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:38:47.559501Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T14:38:47.559788Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T14:38:47.559900Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T14:38:47.559909Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T14:38:47.560094Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0xc1362b6d4a9693d9372c0c82f3186bfb9383a6ffe3e147507e5515474e61bf192cbf0599a7a00b878cc154582b96174cc6d53cccdcd88d110f721d6b30443388
+[2m2026-08-25T14:38:47.560108Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0xc1362b6d4a9693d9372c0c82f3186bfb9383a6ffe3e147507e5515474e61bf192cbf0599a7a00b878cc154582b96174cc6d53cccdcd88d110f721d6b30443388
+[2m2026-08-25T14:38:47.559750Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b
+[2m2026-08-25T14:38:47.560167Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b
+[2m2026-08-25T14:38:47.560234Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T14:38:47.560242Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T14:38:47.560405Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T14:38:47.560415Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T14:38:48.644401Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:38:51.644949Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:38:54.644516Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:38:57.644726Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:00.644429Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:03.644218Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:06.642935Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:39:06.645083Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:09.644451Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:12.644265Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:15.645059Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:18.644479Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:21.644403Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:24.644222Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:27.645129Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:30.644810Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:32.559495Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b
+[2m2026-08-25T14:39:32.559600Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b
+[2m2026-08-25T14:39:32.559676Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0xc1362b6d4a9693d9372c0c82f3186bfb9383a6ffe3e147507e5515474e61bf192cbf0599a7a00b878cc154582b96174cc6d53cccdcd88d110f721d6b30443388
+[2m2026-08-25T14:39:32.559691Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0xc1362b6d4a9693d9372c0c82f3186bfb9383a6ffe3e147507e5515474e61bf192cbf0599a7a00b878cc154582b96174cc6d53cccdcd88d110f721d6b30443388
+[2m2026-08-25T14:39:32.559708Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T14:39:32.559717Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T14:39:32.559736Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T14:39:32.559748Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T14:39:32.560310Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T14:39:32.560365Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T14:39:32.560455Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T14:39:32.560469Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T14:39:33.645042Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:36.645169Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:39.644516Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:42.644233Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:45.644645Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T14:39:48.644413Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0

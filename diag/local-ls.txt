@@ -1,0 +1,52 @@
+poc-attack/node-deploy/.local/node0/:
+total 86756
+drwxrwxrwx+ 5 codespace codespace     4096 Aug 25 12:59 .
+drwxrwxrwx+ 5 codespace codespace     4096 Aug 25 12:59 ..
+drwxr-xr-x+ 4 codespace codespace     4096 Aug 25 12:59 bls
+-rw-rw-rw-  1 codespace codespace      848 Aug 25 13:00 bsc-node.log
+lrwxrwxrwx  1 codespace codespace       78 Aug 25 12:59 bsc.log -> /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/bsc.log.2026-08-25_12
+-rw-r--r--  1 codespace codespace     6460 Aug 25 13:00 bsc.log.2026-08-25_12
+-rw-r--r--  1 codespace codespace     2647 Aug 25 12:59 config.toml
+-rw-r--r--  1 codespace codespace   387740 Aug 25 12:59 genesis.json
+drwxrwxrwx+ 3 codespace codespace     4096 Aug 25 12:59 geth
+-rwxrwxrwx  1 codespace codespace 88390184 Aug 25 12:59 geth0
+-rw-rw-rw-  1 codespace codespace       30 Aug 25 12:59 hardforkTime.txt
+-rw-rw-rw-  1 codespace codespace     1891 Aug 25 12:59 init.log
+drwxr-xr-x+ 2 codespace codespace     4096 Aug 25 12:59 keystore
+-rw-rw-rw-  1 codespace codespace       11 Aug 25 12:59 password.txt
+
+poc-attack/node-deploy/.local/node1/:
+total 86760
+drwxrwxrwx+ 5 codespace codespace     4096 Aug 25 13:00 .
+drwxrwxrwx+ 5 codespace codespace     4096 Aug 25 12:59 ..
+drwxr-xr-x+ 4 codespace codespace     4096 Aug 25 12:59 bls
+-rw-rw-rw-  1 codespace codespace      848 Aug 25 13:00 bsc-node.log
+lrwxrwxrwx  1 codespace codespace       78 Aug 25 13:00 bsc.log -> /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/bsc.log.2026-08-25_13
+-rw-r--r--  1 codespace codespace      306 Aug 25 12:59 bsc.log.2026-08-25_12
+-rw-r--r--  1 codespace codespace     5291 Aug 25 13:00 bsc.log.2026-08-25_13
+-rw-r--r--  1 codespace codespace     2647 Aug 25 12:59 config.toml
+-rw-r--r--  1 codespace codespace   387740 Aug 25 12:59 genesis.json
+drwxrwxrwx+ 3 codespace codespace     4096 Aug 25 12:59 geth
+-rwxrwxrwx  1 codespace codespace 88390184 Aug 25 12:59 geth1
+-rw-rw-rw-  1 codespace codespace       30 Aug 25 12:59 hardforkTime.txt
+-rw-rw-rw-  1 codespace codespace     2817 Aug 25 12:59 init.log
+drwxr-xr-x+ 2 codespace codespace     4096 Aug 25 12:59 keystore
+-rw-rw-rw-  1 codespace codespace       11 Aug 25 12:59 password.txt
+
+poc-attack/node-deploy/.local/node2/:
+total 86760
+drwxrwxrwx+ 5 codespace codespace     4096 Aug 25 13:00 .
+drwxrwxrwx+ 5 codespace codespace     4096 Aug 25 12:59 ..
+drwxr-xr-x+ 4 codespace codespace     4096 Aug 25 12:59 bls
+-rw-rw-rw-  1 codespace codespace      848 Aug 25 13:00 bsc-node.log
+lrwxrwxrwx  1 codespace codespace       78 Aug 25 13:00 bsc.log -> /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/bsc.log.2026-08-25_13
+-rw-r--r--  1 codespace codespace      306 Aug 25 12:59 bsc.log.2026-08-25_12
+-rw-r--r--  1 codespace codespace     6146 Aug 25 13:00 bsc.log.2026-08-25_13
+-rw-r--r--  1 codespace codespace     2647 Aug 25 12:59 config.toml
+-rw-r--r--  1 codespace codespace   387740 Aug 25 12:59 genesis.json
+drwxrwxrwx+ 3 codespace codespace     4096 Aug 25 12:59 geth
+-rwxrwxrwx  1 codespace codespace 88390184 Aug 25 12:59 geth2
+-rw-rw-rw-  1 codespace codespace       30 Aug 25 12:59 hardforkTime.txt
+-rw-rw-rw-  1 codespace codespace     2818 Aug 25 12:59 init.log
+drwxr-xr-x+ 2 codespace codespace     4096 Aug 25 12:59 keystore
+-rw-rw-rw-  1 codespace codespace       11 Aug 25 12:59 password.txt

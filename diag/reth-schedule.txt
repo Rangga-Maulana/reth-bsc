@@ -1,0 +1,80 @@
+[2m2026-08-25T14:25:17.439703Z[0m [32m INFO[0m [2mreth::storage[0m[2m:[0m genesis header state root: 0x622e9d95accc023b3c4d0b2b7657106b54e4f1934e08d9a6b9dba0777009c33e
+[2m2026-08-25T14:25:17.514652Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m 
+Pre-merge hard forks (block based):
+- Frontier                         @0
+- Homestead                        @0
+- Tangerine                        @0
+- SpuriousDragon                   @0
+- Byzantium                        @0
+- Constantinople                   @0
+- Petersburg                       @0
+- Istanbul                         @0
+- MuirGlacier                      @0
+- Ramanujan                        @0
+- Niels                            @0
+- MirrorSync                       @1
+- Bruno                            @1
+- Euler                            @2
+- Nano                             @3
+- Moran                            @3
+- Gibbs                            @4
+- Planck                           @5
+- Luban                            @6
+- Plato                            @7
+- Hertz                            @8
+- HertzFix                         @8
+- Berlin                           @8
+- London                           @8
+Post-merge hard forks (timestamp based):
+- Shanghai                         @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- Kepler                           @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- Feynman                          @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- FeynmanFix                       @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- Cancun                           @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- Haber                            @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- HaberFix                         @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- Bohr                             @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- Prague                           @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- Pascal                           @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+- Lorentz                          @1787667340          blob: (target: 6, max: 9, fraction: 5007716)
+[2m2026-08-25T14:25:17.515016Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Loaded storage settings [3msettings[0m[2m=[0mStorageSettings { storage_v2: true }
+[2m2026-08-25T14:25:17.524299Z[0m [32m INFO[0m [2mbsc::txpool[0m[2m:[0m Transaction pool with blacklist validation initialized
+[2m2026-08-25T14:25:18.572678Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m P2P networking initialized [3menode[0m[2m=[0menode://579acb1d8252e697736c2aa7f092067dd3af4bdf790afbbab5ec2e941118b7530aca821ff0724995958520b28249a37e716acc17f90f6582600a2ce7790d4ab7@0.0.0.0:30403?discport=30404
+[2m2026-08-25T14:25:18.573272Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Local peer ID set globally (node_id = keccak256(peer_id); use node_id or node_id_short to grep BSC geth logs) [3mpeer_id[0m[2m=[0m0x579acb1d8252e697736c2aa7f092067dd3af4bdf790afbbab5ec2e941118b7530aca821ff0724995958520b28249a37e716acc17f90f6582600a2ce7790d4ab7 [3mnode_id[0m[2m=[0m0x59fb2abe40c2982c92303d7666bcf31968d8e942222de498881e4dd189409ffa [3mnode_id_short[0m[2m=[0m59fb2abe40c2982c
+[2m2026-08-25T14:25:18.573323Z[0m [32m INFO[0m [2mreth_bsc::node::engine[0m[2m:[0m Mining is disabled in configuration
+[2m2026-08-25T14:25:18.579294Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b
+[2m2026-08-25T14:25:18.579320Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b
+[2m2026-08-25T14:25:18.579552Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T14:25:18.580581Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T14:25:18.580527Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0xc1362b6d4a9693d9372c0c82f3186bfb9383a6ffe3e147507e5515474e61bf192cbf0599a7a00b878cc154582b96174cc6d53cccdcd88d110f721d6b30443388
+[2m2026-08-25T14:25:18.580836Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0xc1362b6d4a9693d9372c0c82f3186bfb9383a6ffe3e147507e5515474e61bf192cbf0599a7a00b878cc154582b96174cc6d53cccdcd88d110f721d6b30443388
+[2m2026-08-25T14:25:18.583781Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T14:25:18.583882Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T14:25:18.583801Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T14:25:18.583956Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T14:25:18.583960Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T14:25:18.583963Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T14:25:18.632772Z[0m [32m INFO[0m [2mreth_bsc::node::consensus[0m[2m:[0m Succeed to create a separate database instance for persistent snapshots
+[2m2026-08-25T14:25:18.632789Z[0m [32m INFO[0m [2mreth_bsc::node::consensus[0m[2m:[0m Succeed to create EnhancedDbSnapshotProvider with backward walking capability
+[2m2026-08-25T14:25:18.633042Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m StaticFileProducer initialized
+[2m2026-08-25T14:25:18.633711Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Pruner initialized [3mprune_config[0m[2m=[0mPruneConfig { block_interval: 5, segments: PruneModes { sender_recovery: None, transaction_lookup: None, receipts: None, account_history: None, storage_history: None, bodies_history: None, receipts_log_filter: ReceiptsLogPruneConfig({}) }, minimum_pruning_distance: 10064 }
+[2m2026-08-25T14:25:18.635029Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Creating JWT auth secret file [3mpath[0m[2m=[0m"/data/jwt.hex"
+[2m2026-08-25T14:25:18.639068Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Consensus engine initialized
+[2m2026-08-25T14:25:18.639145Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Engine API handler initialized
+[2m2026-08-25T14:25:18.641204Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Start to register Parlia RPC API...
+[2m2026-08-25T14:25:18.641226Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register Parlia RPC API
+[2m2026-08-25T14:25:18.641232Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Start to register MEV RPC API...
+[2m2026-08-25T14:25:18.641260Z[0m [33m WARN[0m [2mreth_bsc::rpc::mev[0m[2m:[0m MEV API initialized with EMPTY builder whitelist - NO builders will be accepted!
+[2m2026-08-25T14:25:18.641272Z[0m [33m WARN[0m [2mreth_bsc::rpc::mev[0m[2m:[0m Use mev_addBuilder or miner_addBuilder to add builders, or set BSC_ALLOWED_BUILDERS environment variable
+[2m2026-08-25T14:25:18.641278Z[0m [32m INFO[0m [2mreth_bsc::rpc::mev[0m[2m:[0m MEV API initialized: validator_address=0x0000000000000000000000000000000000000000, validator_commission=100(1%), gas_ceil=40000000, min_gas_price=50000000, version=0.1.0
+[2m2026-08-25T14:25:18.641294Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register MEV RPC API
+[2m2026-08-25T14:25:18.641300Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Start to register Miner RPC API...
+[2m2026-08-25T14:25:18.641315Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register Miner RPC API
+[2m2026-08-25T14:25:18.641321Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Start to register BSC Eth extension API (eth_coinbase, eth_health)...
+[2m2026-08-25T14:25:18.641328Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register BSC Eth extension API
+[2m2026-08-25T14:25:18.641332Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Start to register Blob RPC API...
+[2m2026-08-25T14:25:18.641337Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register Blob RPC API
+[2m2026-08-25T14:25:18.641340Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Start to register eth_config (EIP-7910) API...
+[2m2026-08-25T14:25:18.641344Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register eth_config (EIP-7910) API
+[2m2026-08-25T14:25:18.641688Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m RPC auth server started [3murl[0m[2m=[0m127.0.0.1:8551
+[2m2026-08-25T14:25:18.643498Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m RPC IPC server started [3mpath[0m[2m=[0m/tmp/reth.ipc

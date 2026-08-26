@@ -1,0 +1,30 @@
+t=08-25|13:00:00.492 lvl=debug msg="Chain freezer table opened" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/chain table=diffs items=0 size="0.00 B"
+t=08-25|13:00:00.492 lvl=debug msg="Verified index file" items=1 elapsed=3.607µs
+t=08-25|13:00:00.493 lvl=debug msg="Chain freezer table opened" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/chain table=blobs items=0 size="0.00 B"
+t=08-25|13:00:00.493 lvl=debug msg="Verified index file" items=1 elapsed=3.697µs
+t=08-25|13:00:00.493 lvl=debug msg="Chain freezer table opened" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/chain table=headers items=0 size="0.00 B"
+t=08-25|13:00:00.494 lvl=debug msg="Verified index file" items=1 elapsed=3.656µs
+t=08-25|13:00:00.497 lvl=debug msg="Chain freezer table opened" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/chain table=hashes items=0 size="0.00 B"
+t=08-25|13:00:00.497 lvl=info msg="Opened ancient database" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/chain readonly=false tail=0 frozen=0
+t=08-25|13:00:00.497 lvl=info msg="Opened Era store" datadir=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/chain/era
+t=08-25|13:00:00.498 lvl=error msg="Invalid block header RLP" hash=0x36c25163a152737c6329289f7c668590aaae55160e474ab806c4c5744c1b5554 err="rlp: input string too short for common.Hash, decoding into (types.Header).WithdrawalsHash"
+t=08-25|13:00:00.498 lvl=info msg="State scheme set to default" scheme=path
+t=08-25|13:00:00.498 lvl=info msg="Allocated memory caches" state_scheme=path trie_clean_cache="256.00 MiB" trie_dirty_cache="256.00 MiB" snapshot_cache="0.00 B"
+t=08-25|13:00:00.498 lvl=info msg="Unprotected transactions allowed"
+t=08-25|13:00:00.498 lvl=debug msg="Current full block not old enough to freeze" number=0 hash=0x36c25163a152737c6329289f7c668590aaae55160e474ab806c4c5744c1b5554 delay=2048
+t=08-25|13:00:00.498 lvl=info msg=Parlia chainConfig="{ChainID: 714, Engine: parlia, Homestead: 0 DAO: <nil> DAOSupport: false EIP150: 0 EIP155: 0 EIP158: 0 Byzantium: 0 Constantinople: 0 Petersburg: 0 Istanbul: 0, Muir Glacier: 0, Ramanujan: 0, Niels: 0, MirrorSync: 1, Bruno: 1, Berlin: 8, YOLO v3: <nil>, CatalystBlock: <nil>, London: 8, ArrowGlacier: <nil>, MergeFork:<nil>, Euler: 2, Gibbs: 4, Nano: 3, Moran: 3, Planck: 5,Luban: 6, Plato: 7, Hertz: 8, Hertzfix: 8, ShanghaiTime: 1787662823, KeplerTime: 1787662823, FeynmanTime: 1787662823, FeynmanFixTime: 1787662823, CancunTime: 1787662823, HaberTime: 1787662823, HaberFixTime: 1787662823, BohrTime: 1787662823, PascalTime: 1787662823, PragueTime: 1787662823, LorentzTime: 1787662823, MaxwellTime: 1787662823, FermiTime: 1787662823, OsakaTime: 1787662823, MendelTime: 1787662823, PasteurTime: 1787662833, BPO1Time: <nil>, BPO2Time: <nil>}"
+t=08-25|13:00:00.506 lvl=info msg="Initialising Ethereum protocol" network=714 dbversion=<nil>
+t=08-25|13:00:00.507 lvl=error msg="Invalid block header RLP" hash=0x36c25163a152737c6329289f7c668590aaae55160e474ab806c4c5744c1b5554 err="rlp: input string too short for common.Hash, decoding into (types.Header).WithdrawalsHash"
+t=08-25|13:00:00.507 lvl=error msg="Invalid block header RLP" hash=0x36c25163a152737c6329289f7c668590aaae55160e474ab806c4c5744c1b5554 err="rlp: input string too short for common.Hash, decoding into (types.Header).WithdrawalsHash"
+t=08-25|13:00:00.507 lvl=info msg="Load database journal from disk"
+t=08-25|13:00:00.510 lvl=debug msg="Verified index file" items=1 elapsed=4.979µs
+t=08-25|13:00:00.515 lvl=debug msg="Chain freezer table opened" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/state table=storage.data items=0 size="0.00 B"
+t=08-25|13:00:00.521 lvl=debug msg="Verified index file" items=1 elapsed=7.614µs
+t=08-25|13:00:00.524 lvl=debug msg="Chain freezer table opened" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/state table=history.meta items=0 size="0.00 B"
+t=08-25|13:00:00.526 lvl=debug msg="Verified index file" items=1 elapsed=7.133µs
+t=08-25|13:00:00.529 lvl=debug msg="Chain freezer table opened" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/state table=account.index items=0 size="0.00 B"
+t=08-25|13:00:00.531 lvl=debug msg="Verified index file" items=1 elapsed=8.015µs
+t=08-25|13:00:00.535 lvl=debug msg="Chain freezer table opened" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/state table=storage.index items=0 size="0.00 B"
+t=08-25|13:00:00.538 lvl=debug msg="Verified index file" items=1 elapsed=7.795µs
+t=08-25|13:00:00.542 lvl=debug msg="Chain freezer table opened" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/state table=account.data items=0 size="0.00 B"
+t=08-25|13:00:00.542 lvl=info msg="Opened ancient database" database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/state readonly=false tail=0 frozen=0

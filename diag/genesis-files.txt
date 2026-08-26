@@ -1,0 +1,2 @@
+b3235ea4dba2ac335538277d5dd85c7cdaf242d9cfcd266942a87c14eb0b3350  poc-attack/node-deploy/genesis/genesis.json
+b3235ea4dba2ac335538277d5dd85c7cdaf242d9cfcd266942a87c14eb0b3350  poc-attack/node-deploy/.local/node2/genesis.json

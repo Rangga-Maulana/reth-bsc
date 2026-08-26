@@ -1,0 +1,15 @@
+miner  genesis hash: 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+victim genesis hash: 0x61ca5b6d5fc0872e22de6f623dce4ccbd2da6d79fcaad7da27adf46ba869b3b2
+
+FIELD             MINER               VICTIM              
+parentHash        0x0000000000000000  0x0000000000000000  
+miner             0xffffffffffffffff  0xffffffffffffffff  
+stateRoot         0x622e9d95accc023b  0x622e9d95accc023b  
+difficulty        0x1                 0x1                 
+number            0x0                 0x0                 
+gasLimit          0x2625a00           0x2625a00           
+timestamp         0x5e9da7ce          0x5e9da7ce          
+extraData         0x0000000000000000  0x0000000000000000  
+mixHash           0x0000000000000000  0x0000000000000000  
+nonce             0x0000000000000000  0x0000000000000000  
+baseFeePerGas     None                None                

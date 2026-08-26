@@ -1,0 +1,9 @@
+INFO [08-25|12:59:56.907] Starting pprof server                    addr=http://localhost:7060/debug/pprof
+INFO [08-25|12:59:56.921] ApplyDefaultMinerConfig                  DelayLeftOver=15ms
+INFO [08-25|12:59:56.921] ApplyDefaultMinerConfig                  Mev.BidBlockEnabled=true
+INFO [08-25|12:59:56.921] ApplyDefaultMinerConfig                  Mev.BidSimulationLeftOver=20ms
+INFO [08-25|12:59:56.921] ApplyDefaultMinerConfig                  Mev.NoInterruptLeftOver=135ms
+INFO [08-25|12:59:56.921] ApplyDefaultMinerConfig                  Mev.MaxBidsPerBuilder=2
+INFO [08-25|12:59:56.922] Maximum peer count                       ETH=50 total=50
+INFO [08-25|12:59:56.924] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+Fatal: Failed to register the Ethereum service: missing head header

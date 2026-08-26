@@ -1,0 +1,84 @@
+=== VICTIM FULL LOG (first 50 lines — startup + P2P init) ===
+[1;33mwarning[0m[1m:[0m [1msome trace filter directives would enable traces that are disabled statically[0m
+ [1;38;5;21m|[0m `bsc::vote=trace` would enable the TRACE level for the `bsc::vote` target
+ [1;38;5;21m=[0m [1mnote:[0m the static max level is `debug`
+ [1;38;5;21m=[0m [1mhelp:[0m to enable TRACE logging, remove the `max_level_debug` feature from the `tracing` crate
+[1;33mwarning[0m[1m:[0m [1msome trace filter directives would enable traces that are disabled statically[0m
+ [1;38;5;21m|[0m `bsc::vote=trace` would enable the TRACE level for the `bsc::vote` target
+ [1;38;5;21m=[0m [1mnote:[0m the static max level is `debug`
+ [1;38;5;21m=[0m [1mhelp:[0m to enable TRACE logging, remove the `max_level_debug` feature from the `tracing` crate
+[2m2026-08-25T23:26:33.919178Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Initialized tracing, debug log directory: /root/.cache/reth/logs/714
+[2m2026-08-25T23:26:33.927865Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Starting Reth-BSC [3mversion[0m[2m=[0m"0.1.0 (unknown)"
+[2m2026-08-25T23:26:33.928991Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Opening database [3mpath[0m[2m=[0m"/data/db"
+[2m2026-08-25T23:26:34.067238Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Saving state database config (mdbx) to toml file
+[2m2026-08-25T23:26:34.069508Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Configuration loaded [3mpath[0m[2m=[0m"/data/reth.toml"
+[2m2026-08-25T23:26:34.069761Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Adding trusted nodes
+[2m2026-08-25T23:26:34.147994Z[0m [32m INFO[0m [1mcheck_consistency[0m[2m:[0m [2mreth::cli[0m[2m:[0m Healing static file inconsistencies.
+[2m2026-08-25T23:26:34.205610Z[0m [32m INFO[0m [1mcheck_consistency[0m[2m:[0m[1mcheck_consistency[0m[1m{[0m[3mread_only[0m[2m=[0mfalse[1m}[0m[2m:[0m [2mreth::cli[0m[2m:[0m Verifying storage consistency.
+[2m2026-08-25T23:26:34.211324Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Database opened
+[2m2026-08-25T23:26:34.212243Z[0m [32m INFO[0m [2mreth::storage[0m[2m:[0m genesis header state root: 0x622e9d95accc023b3c4d0b2b7657106b54e4f1934e08d9a6b9dba0777009c33e
+[2m2026-08-25T23:26:34.447221Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m 
+Pre-merge hard forks (block based):
+- Frontier                         @0
+- Homestead                        @0
+- Tangerine                        @0
+- SpuriousDragon                   @0
+- Byzantium                        @0
+- Constantinople                   @0
+- Petersburg                       @0
+- Istanbul                         @0
+- MuirGlacier                      @0
+- Ramanujan                        @0
+- Niels                            @0
+- MirrorSync                       @1
+- Bruno                            @1
+- Euler                            @2
+- Nano                             @3
+- Moran                            @3
+- Gibbs                            @4
+- Planck                           @5
+- Luban                            @6
+- Plato                            @7
+- Hertz                            @8
+- HertzFix                         @8
+- Berlin                           @8
+- London                           @8
+Post-merge hard forks (timestamp based):
+- Shanghai                         @1787699795          blob: (target: 6, max: 9, fraction: 5007716)
+- Kepler                           @1787699795          blob: (target: 6, max: 9, fraction: 5007716)
+- Feynman                          @1787699795          blob: (target: 6, max: 9, fraction: 5007716)
+- FeynmanFix                       @1787699795          blob: (target: 6, max: 9, fraction: 5007716)
+- Cancun                           @1787699795          blob: (target: 6, max: 9, fraction: 5007716)
+
+=== VICTIM FULL LOG (last 20 lines — current state) ===
+[2m2026-08-26T00:10:35.558836Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:10:38.559111Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:10:41.558968Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:10:44.559314Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:10:47.559566Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:10:50.558777Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:10:53.558944Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:10:56.558814Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:10:59.559060Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:02.559399Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:05.559430Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:08.559125Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:11.558869Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:14.559143Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:17.559442Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:20.558980Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:23.559691Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:26.558822Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:29.559382Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T00:11:32.559661Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+
+=== MINER ALIVE? ===
+validator proses: 0
+
+=== VICTIM BLOCK + PEERS ===
+
+=== VICTIM DOCKER RUN COMMAND ===
+[node --chain /genesis.json --datadir /data --port 30403 --discovery.port 30404 --nat none --http --http.addr 0.0.0.0 --http.port 8546 --http.api eth,net,web3,admin --trusted-peers enode://4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b@127.0.0.1:30313 --trusted-peers enode://b78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2@127.0.0.1:30311 --trusted-peers enode://c1362b6d4a9693d9372c0c82f3186bfb9383a6ffe3e147507e5515474e61bf192cbf0599a7a00b878cc154582b96174cc6d53cccdcd88d110f721d6b30443388@127.0.0.1:30312]
+
+=== PORTS ===
+tidak ada port terdekteksi

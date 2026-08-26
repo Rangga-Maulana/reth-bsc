@@ -1,0 +1,21 @@
+[*] forkTime=1787665064 (pasteur=1787665074)
+[*] GETH scratch init...
+    geth : 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+[*] RETH scratch (docker)...
+    reth : 
+>>> BELUM konvergen (geth=0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee reth=). reth tail:
+- Pascal                           @1787665064          blob: (target: 6, max: 9, fraction: 5007716)
+- Lorentz                          @1787665064          blob: (target: 6, max: 9, fraction: 5007716)
+[2m2026-08-25T13:44:38.845888Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Loaded storage settings [3msettings[0m[2m=[0mStorageSettings { storage_v2: true }
+[2m2026-08-25T13:44:38.846445Z[0m [32m INFO[0m [2mbsc::txpool[0m[2m:[0m Transaction pool with blacklist validation initialized
+
+thread 'tokio-rt' (7) panicked at src/node/network/mod.rs:339:18:
+called `Result::unwrap()` on an `Err` value: RecvError(())
+[2m2026-08-25T13:44:38.878740Z[0m [31mERROR[0m [2mreth::cli[0m[2m:[0m shutting down due to error [3merr[0m[2m=[0maddress 0.0.0.0:30303 (discovery service) is already in use (os error 98). Choose a different port using --discovery.port
+stack backtrace:
+Error: address 0.0.0.0:30303 (discovery service) is already in use (os error 98). Choose a different port using --discovery.port
+
+Location:
+    src/node/network/mod.rs:435:23
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+[2m2026-08-25T13:44:38.888553Z[0m [31mERROR[0m [2mreth_tasks::runtime[0m[2m:[0m Critical task `block import` panicked: `called `Result::unwrap()` on an `Err` value: RecvError(())`

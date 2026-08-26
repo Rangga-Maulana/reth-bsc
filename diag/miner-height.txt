@@ -1,0 +1,3 @@
+validator :8545 -> blok 0x13a7
+validator :8547 -> blok 0x13a7
+validator :8549 -> blok 0x13a8

@@ -1,0 +1,2 @@
+port 8546 genesis: 0x61ca5b6d5fc0872e22de6f623dce4ccbd2da6d79fcaad7da27adf46ba869b3b2
+port 8545 genesis: 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee

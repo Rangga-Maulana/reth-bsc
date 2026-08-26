@@ -1,0 +1,6 @@
+[*] forkTime=1787665606 (pasteur=1787665616)
+[*] GETH scratch init...
+    geth : 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+[*] RETH scratch (docker)...
+    reth : 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+>>> KONVERGEN (0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee). Jalankan: CLUSTER_RESET=1 ./poc.sh

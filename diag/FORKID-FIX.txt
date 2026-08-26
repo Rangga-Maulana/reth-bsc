@@ -1,0 +1,7 @@
+=== FIX forkID type ===
+DONE
+=== REBUILD ===
+build: 0
+=== RUN ATTACKER 60s ===
+ATTACKER STARTED
+exit: 1

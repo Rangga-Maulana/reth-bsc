@@ -1,0 +1,120 @@
+============================================
+DIAGNOSTIK KOMPREHENSIF — Tue Aug 25 21:41:22 UTC 2026
+============================================
+
+=== [A] SURGERY: versi apa yang terakhir jalan? ===
+[genesis_surgery v7c] 11 forks + parlia.epoch=1000000 ft=1787692313
+
+=== [B] SURGERY SCRIPT: konten aktual ===
+import json, os, re, sys, time
+p = sys.argv[1]
+deploy = os.path.dirname(os.path.dirname(os.path.abspath(p)))
+g = json.load(open(p)); cfg = g.setdefault("config", {})
+ft = None
+try:
+    m = re.search(r"passedHardforkTime\s+(\d+)",
+                  open(os.path.join(deploy, ".local/node0/hardforkTime.txt")).read())
+    if m: ft = int(m.group(1))
+except Exception:
+    pass
+if ft is None: ft = int(time.time()) + 40
+# v5: semua *Time = ft -> fork inactive di genesis ts -> omit post-merge fields -> hash = 0xece4
+for k in list(cfg.keys()):
+    if k.endswith("Time"):
+        cfg[k] = ft + 10 if k == "pasteurTime" else ft
+# v6: hapus 5 fork reth v0.1.1 tidak kenali -> forkid CRC match (11 forks both sides)
+for k in ("maxwellTime", "fermiTime", "osakaTime", "mendelTime", "pasteurTime"):
+    cfg.pop(k, None)
+# v7c: parlia.epoch = 1000000 -> tidak ada epoch block di PoC range (0-4000) -> headers validate OK
+#      DI DALAM parlia section (bukan top-level config) -> geth & reth baca sama -> forkid tidak rusak
+parlia = cfg.setdefault("parlia", {})
+parlia["epoch"] = 1000000
+json.dump(g, open(p, "w"), indent=2)
+open(os.path.join(deploy, ".genesis-surgery-v7c"), "w").write(str(ft))
+print("[genesis_surgery v7c] 11 forks + parlia.epoch=1000000 ft=%d" % ft)
+
+
+=== [C] GENESIS.JSON: config keys ===
+(genesis.json tidak ada di path ini)
+
+=== [D] GETH RUNTIME CONFIG (terakhir startup) ===
+
+=== [E] GETH: epoch flag ada? ===
+(tidak ada flag epoch di geth --help)
+
+=== [F] VICTIM: masih hidup? ===
+reth-victim Up 14 minutes
+
+=== [G] VICTIM RPC: block number + peer count + finalized ===
+eth_blockNumber: 0x0
+net_peerCount: 0x0
+finalized: null
+
+=== [H] VICTIM LOG: 20 baris terakhir (filtered) ===
+[2m2026-08-25T21:27:02.378130Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Start to register eth_config (EIP-7910) API...
+[2m2026-08-25T21:27:02.378138Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register eth_config (EIP-7910) API
+[2m2026-08-25T21:27:02.378669Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m RPC auth server started [3murl[0m[2m=[0m127.0.0.1:8551
+[2m2026-08-25T21:27:02.381943Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m RPC IPC server started [3mpath[0m[2m=[0m/tmp/reth.ipc
+[2m2026-08-25T21:27:02.381963Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m RPC HTTP server started [3murl[0m[2m=[0m0.0.0.0:8546
+[2m2026-08-25T21:27:02.382200Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Starting consensus engine
+[2m2026-08-25T21:27:05.376378Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:28:20.376663Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:29:35.376774Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:30:50.377006Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:32:02.376767Z[0m [33m WARN[0m [2mreth_node_events::node[0m[2m:[0m Post-merge network, but never seen beacon client. Please launch one to follow the chain!
+[2m2026-08-25T21:32:05.376872Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:33:20.376350Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:34:35.376934Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:35:50.376801Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:37:02.377082Z[0m [33m WARN[0m [2mreth_node_events::node[0m[2m:[0m Post-merge network, but never seen beacon client. Please launch one to follow the chain!
+[2m2026-08-25T21:37:05.376362Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:38:20.376781Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:39:35.376693Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T21:40:50.376674Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+
+=== [I] MINER RPC: block number + genesis hash ===
+miner block: miner genesis: victim genesis: 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+
+=== [J] ATTACKER: binary ada? ===
+-rwxrwxrwx 1 codespace codespace 12758576 Aug 25 21:08 poc-attack/attacker/attacker
+poc-attack/attacker/attacker: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=555a35ca9f0832a540fc3d29725bd738f52ca31b, for GNU/Linux 3.2.0, with debug_info, not stripped
+
+=== [K] ATTACKER BUILD LOG: 5 baris terakhir ===
+
+=== [L] BSC_CLUSTER.SH: --override flags yang tersisa ===
+220:        --override.immutabilitythreshold ${FullImmutabilityThreshold} \
+221:        --override.breatheblockinterval ${BreatheBlockInterval} \
+222:        --override.epoch 1000000 \
+223:        --override.minforblobrequest ${MinBlocksForBlobRequests} \
+224:        --override.defaultextrareserve ${DefaultExtraReserveForBlobRequests} \
+
+=== [M] POC.SH: surgery heredoc content (first+last 5 lines) ===
+  cat > "$DEPLOY_DIR/genesis_surgery.py" <<'SURGEOF'
+import json, os, re, sys, time
+p = sys.argv[1]
+deploy = os.path.dirname(os.path.dirname(os.path.abspath(p)))
+g = json.load(open(p)); cfg = g.setdefault("config", {})
+ft = None
+try:
+    m = re.search(r"passedHardforkTime\s+(\d+)",
+                  open(os.path.join(deploy, ".local/node0/hardforkTime.txt")).read())
+    if m: ft = int(m.group(1))
+...
+    cfg.pop(k, None)
+# v7c: parlia.epoch = 1000000 -> tidak ada epoch block di PoC range (0-4000) -> headers validate OK
+#      DI DALAM parlia section (bukan top-level config) -> geth & reth baca sama -> forkid tidak rusak
+parlia = cfg.setdefault("parlia", {})
+parlia["epoch"] = 1000000
+json.dump(g, open(p, "w"), indent=2)
+open(os.path.join(deploy, ".genesis-surgery-v7c"), "w").write(str(ft))
+print("[genesis_surgery v7c] 11 forks + parlia.epoch=1000000 ft=%d" % ft)
+
+SURGEOF
+
+=== [N] VALIDATOR: masih jalan? ===
+0
+(harusnya 3)
+
+============================================
+SELESAI
+============================================

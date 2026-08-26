@@ -1,0 +1,12 @@
+=== FIX LOG HANDLER ===
+DONE
+=== REBUILD ===
+build: 0
+=== VICTIM STATE ===
+block: 0x8
+peers: 0x0
+finalized: null
+
+=== RUN ATTACKER 60s ===
+ATTACKER STARTED
+attacker exit: 1

@@ -1,0 +1,30 @@
+Pre-merge hard forks (block based):
+- Luban                            @6
+Post-merge hard forks (timestamp based):
+[2m2026-08-25T14:25:18.573272Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Local peer ID set globally (node_id = keccak256(peer_id); use node_id or node_id_short to grep BSC geth logs) [3mpeer_id[0m[2m=[0m0x579acb1d8252e697736c2aa7f092067dd3af4bdf790afbbab5ec2e941118b7530aca821ff0724995958520b28249a37e716acc17f90f6582600a2ce7790d4ab7 [3mnode_id[0m[2m=[0m0x59fb2abe40c2982c92303d7666bcf31968d8e942222de498881e4dd189409ffa [3mnode_id_short[0m[2m=[0m59fb2abe40c2982c
+[2m2026-08-25T14:25:21.640341Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:26:36.640940Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:27:51.640922Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:29:06.640196Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:30:21.640973Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:31:36.640386Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:32:51.640509Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:34:06.640523Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:35:21.640652Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:36:36.641003Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:37:51.640340Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:39:06.642935Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:40:21.640828Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:41:36.640908Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:42:51.641017Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:44:06.640498Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:45:21.640989Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:46:36.640613Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:47:51.640950Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:49:06.640812Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:50:21.641083Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:51:36.640653Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:52:51.641128Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:54:06.640461Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:55:21.640950Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T14:56:36.640894Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0

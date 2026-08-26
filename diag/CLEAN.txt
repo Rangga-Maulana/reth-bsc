@@ -1,0 +1,7 @@
+=== BUILD ===
+# bscreth-poc-attacker
+./main.go:4:5: "crypto/ecdsa" imported and not used
+build: 1
+=== RUN 60s ===
+ATTACKER STARTED
+exit: 1

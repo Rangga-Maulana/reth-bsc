@@ -1,0 +1,6 @@
+INFO [08-25|12:59:51.580] genesis block hash                       hash=36c251..1b5554
+INFO [08-25|12:59:51.580] Successfully wrote genesis state         hash=0x36c25163a152737c6329289f7c668590aaae55160e474ab806c4c5744c1b5554
+INFO [08-25|12:59:54.146] genesis block hash                       hash=36c251..1b5554
+INFO [08-25|12:59:54.146] Successfully wrote genesis state         hash=0x36c25163a152737c6329289f7c668590aaae55160e474ab806c4c5744c1b5554
+INFO [08-25|12:59:56.731] genesis block hash                       hash=36c251..1b5554
+INFO [08-25|12:59:56.731] Successfully wrote genesis state         hash=0x36c25163a152737c6329289f7c668590aaae55160e474ab806c4c5744c1b5554

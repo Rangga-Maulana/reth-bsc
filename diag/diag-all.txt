@@ -1,0 +1,39 @@
+=== [1] VICTIM BLOCK NUMBER ===
+0x8
+
+=== [2] FINALIZED ===
+null
+
+=== [3] VICTIM LOG (last 30, filtered) ===
+[2m2026-08-25T17:59:02.732992Z[0m [33m WARN[0m [2mreth_bsc::node::consensus[0m[2m:[0m Failed to validate_header, block_number: 1500, err: Other(Custom { kind: Other, error: "Invalid header extra: header extra length 273 is invalid" })
+[2m2026-08-25T17:59:02.738990Z[0m [33m WARN[0m [2mreth_bsc::consensus::parlia::consensus[0m[2m:[0m Invalid header extra len, block_number: 1500, extra_len: 273, expect: 16962, count: 248, epoch_length: 500
+[2m2026-08-25T17:59:02.739013Z[0m [33m WARN[0m [2mreth_bsc::node::consensus[0m[2m:[0m Failed to validate_header, block_number: 1500, err: Other(Custom { kind: Other, error: "Invalid header extra: header extra length 273 is invalid" })
+[2m2026-08-25T17:59:02.745016Z[0m [33m WARN[0m [2mreth_bsc::consensus::parlia::consensus[0m[2m:[0m Invalid header extra len, block_number: 1500, extra_len: 273, expect: 16962, count: 248, epoch_length: 500
+[2m2026-08-25T17:59:02.745037Z[0m [33m WARN[0m [2mreth_bsc::node::consensus[0m[2m:[0m Failed to validate_header, block_number: 1500, err: Other(Custom { kind: Other, error: "Invalid header extra: header extra length 273 is invalid" })
+[2m2026-08-25T17:59:02.751311Z[0m [33m WARN[0m [2mreth_bsc::consensus::parlia::consensus[0m[2m:[0m Invalid header extra len, block_number: 1500, extra_len: 273, expect: 16962, count: 248, epoch_length: 500
+[2m2026-08-25T17:59:02.751334Z[0m [33m WARN[0m [2mreth_bsc::node::consensus[0m[2m:[0m Failed to validate_header, block_number: 1500, err: Other(Custom { kind: Other, error: "Invalid header extra: header extra length 273 is invalid" })
+[2m2026-08-25T17:59:02.757261Z[0m [33m WARN[0m [2mreth_bsc::consensus::parlia::consensus[0m[2m:[0m Invalid header extra len, block_number: 1500, extra_len: 273, expect: 16962, count: 248, epoch_length: 500
+[2m2026-08-25T17:59:02.757279Z[0m [33m WARN[0m [2mreth_bsc::node::consensus[0m[2m:[0m Failed to validate_header, block_number: 1500, err: Other(Custom { kind: Other, error: "Invalid header extra: header extra length 273 is invalid" })
+[2m2026-08-25T17:59:02.763528Z[0m [33m WARN[0m [2mreth_bsc::consensus::parlia::consensus[0m[2m:[0m Invalid header extra len, block_number: 1500, extra_len: 273, expect: 16962, count: 248, epoch_length: 500
+[2m2026-08-25T17:59:02.763551Z[0m [33m WARN[0m [2mreth_bsc::node::consensus[0m[2m:[0m Failed to validate_header, block_number: 1500, err: Other(Custom { kind: Other, error: "Invalid header extra: header extra length 273 is invalid" })
+[2m2026-08-25T17:59:02.763601Z[0m [32m INFO[0m [2mnet::peers[0m[2m:[0m reputation change applied [3mpeer_id[0m[2m=[0m0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b [3mkind[0m[2m=[0mBadMessage [3mnew_reputation[0m[2m=[0m-53248 [3moutcome[0m[2m=[0mDisconnectAndBan
+[2m2026-08-25T17:59:02.763683Z[0m [33m WARN[0m [2mnet::peers[0m[2m:[0m banning peer [3mpeer_id[0m[2m=[0m0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b [3mduration[0m[2m=[0m15s [3mtrusted[0m[2m=[0mtrue
+[2m2026-08-25T17:59:19.440731Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T17:59:44.439869Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:00:09.440184Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:00:34.440053Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:00:59.440248Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:01:24.439959Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:01:49.440523Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:02:14.439970Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:02:39.440702Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:03:04.440725Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:03:29.440743Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:03:54.439916Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:04:19.439941Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:04:44.439946Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:05:09.440059Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:05:34.440699Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+[2m2026-08-25T18:05:59.440028Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mstage[0m[2m=[0mHeaders [3mcheckpoint[0m[2m=[0m6 [3mtarget[0m[2m=[0mNone
+
+=== [4] ATTACKER MANUAL ===

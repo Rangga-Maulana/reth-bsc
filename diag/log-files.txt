@@ -1,0 +1,12 @@
+-rw-rw-rw- 1 codespace codespace 848 Aug 25 13:00 poc-attack/node-deploy/.local/node1/bsc-node.log
+-rw-rw-rw- 1 codespace codespace 2817 Aug 25 12:59 poc-attack/node-deploy/.local/node1/init.log
+-rw-rw-rw- 1 codespace codespace 0 Aug 25 13:00 poc-attack/node-deploy/.local/node1/geth/chaindata/000007.log
+lrwxrwxrwx 1 codespace codespace 78 Aug 25 13:00 poc-attack/node-deploy/.local/node1/bsc.log -> /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/bsc.log.2026-08-25_13
+-rw-rw-rw- 1 codespace codespace 848 Aug 25 13:00 poc-attack/node-deploy/.local/node0/bsc-node.log
+-rw-rw-rw- 1 codespace codespace 1891 Aug 25 12:59 poc-attack/node-deploy/.local/node0/init.log
+-rw-r--r-- 1 codespace codespace 38 Aug 25 13:00 poc-attack/node-deploy/.local/node0/geth/chaindata/000003.log
+lrwxrwxrwx 1 codespace codespace 78 Aug 25 12:59 poc-attack/node-deploy/.local/node0/bsc.log -> /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/bsc.log.2026-08-25_12
+-rw-rw-rw- 1 codespace codespace 848 Aug 25 13:00 poc-attack/node-deploy/.local/node2/bsc-node.log
+-rw-rw-rw- 1 codespace codespace 2818 Aug 25 12:59 poc-attack/node-deploy/.local/node2/init.log
+-rw-rw-rw- 1 codespace codespace 0 Aug 25 13:00 poc-attack/node-deploy/.local/node2/geth/chaindata/000007.log
+lrwxrwxrwx 1 codespace codespace 78 Aug 25 13:00 poc-attack/node-deploy/.local/node2/bsc.log -> /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/bsc.log.2026-08-25_13

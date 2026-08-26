@@ -1,0 +1,13 @@
+[*] forkTime=1787662823
+[*] GETH scratch init...
+geth init GAGAL:
+INFO [08-25|13:36:13.440] Opened ancient database                  database=/tmp/gscratch/geth/chaindata/ancient/chain readonly=false tail=0 frozen=0
+INFO [08-25|13:36:13.440] Opened Era store                         datadir=/tmp/gscratch/geth/chaindata/ancient/chain/era
+INFO [08-25|13:36:13.440] State scheme set to default              scheme=path
+INFO [08-25|13:36:13.440] Load database journal from disk
+INFO [08-25|13:36:13.449] Opened ancient database                  database=/tmp/gscratch/geth/chaindata/ancient/state readonly=false tail=0 frozen=0
+INFO [08-25|13:36:13.449] State snapshot generator is not found
+INFO [08-25|13:36:13.449] Starting snapshot generation             root=56e81f..63b421 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="2.474µs"
+INFO [08-25|13:36:13.449] Initialized path database                triecache=16.00MiB statecache=16.00MiB buffer=64.00MiB state-history="last 600000 blocks" journal-dir=/tmp/gscratch/geth/triedb
+INFO [08-25|13:36:13.449] Writing custom genesis block
+Fatal: Failed to write genesis block: unsupported fork ordering: cancunTime enabled at timestamp 1787662823, but haberTime enabled at timestamp 0

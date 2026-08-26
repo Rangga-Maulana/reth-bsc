@@ -1,0 +1,42 @@
+=== [1] VICTIM: block sekarang + peers + finalized ===
+block: 0x8
+peers: 0x3
+finalized: null
+
+=== [2] MINER: block + alive ===
+block: 0x65d
+validator proses: 3
+
+=== [3] VICTIM LOG: 15 baris terakhir (filtered) ===
+[2m2026-08-25T21:58:52.667538Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Received BlocksByRange [3mreq_id[0m[2m=[0m329121 [3mblocks[0m[2m=[0m4
+[2m2026-08-25T21:58:52.667973Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Processing BlocksByRange response
+[2m2026-08-25T21:58:52.668038Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Received BlocksByRange [3mreq_id[0m[2m=[0m329122 [3mblocks[0m[2m=[0m4
+[2m2026-08-25T21:58:52.668408Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Processing BlocksByRange response
+[2m2026-08-25T21:58:52.668429Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Received BlocksByRange [3mreq_id[0m[2m=[0m329123 [3mblocks[0m[2m=[0m4
+[2m2026-08-25T21:58:52.669064Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Processing BlocksByRange response
+[2m2026-08-25T21:58:52.669089Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Received BlocksByRange [3mreq_id[0m[2m=[0m329124 [3mblocks[0m[2m=[0m4
+[2m2026-08-25T21:58:52.669442Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Processing BlocksByRange response
+[2m2026-08-25T21:58:52.669463Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Received BlocksByRange [3mreq_id[0m[2m=[0m329125 [3mblocks[0m[2m=[0m4
+[2m2026-08-25T21:58:52.669996Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Processing BlocksByRange response
+[2m2026-08-25T21:58:52.670025Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Received BlocksByRange [3mreq_id[0m[2m=[0m329126 [3mblocks[0m[2m=[0m4
+[2m2026-08-25T21:58:52.670475Z[0m [32m INFO[0m [2mreth_node_events::node[0m[2m:[0m Received new payload from consensus engine [3mnumber[0m[2m=[0m9 [3mhash[0m[2m=[0m0xbf961fcd6c07bcc40a3f9d5fc9ecf056761e820a354eee79e8ef47602959b06c
+[2m2026-08-25T21:58:52.670689Z[0m [33m WARN[0m [2mreth_bsc::consensus::parlia::ramanujan_fork[0m[2m:[0m Block time is too early, block_number: 9, ts: 1787694403450, parent_ts: 1787694403000, block_interval: 1500, back_off_time: 0
+[2m2026-08-25T21:58:52.670854Z[0m [33m WARN[0m [2mengine::tree[0m[2m:[0m Internal block execution error on new payload (not caching as invalid) [3mblock_hash[0m[2m=[0m0xbf961fcd6c07bcc40a3f9d5fc9ecf056761e820a354eee79e8ef47602959b06c [3mblock_number[0m[2m=[0m9 [3merr[0m[2m=[0mblock [number=9, hash=0xbf961fcd6c07bcc40a3f9d5fc9ecf056761e820a354eee79e8ef47602959b06c] proposer is in the backoff period
+[2m2026-08-25T21:58:52.671014Z[0m [33m WARN[0m [2mbsc::block_import[0m[2m:[0m Fork recovery failed [3mhead_hash[0m[2m=[0m0x4de1f6f734718fd5f769dea03bf474f10ad56cc1bea41f92b6cb62fb47be1059 [3mhead_num[0m[2m=[0m1629 [3merror[0m[2m=[0mengine new_payload returned Invalid for block 9: block [number=9, hash=0xbf961fcd6c07bcc40a3f9d5fc9ecf056761e820a354eee79e8ef47602959b06c] proposer is in the backoff period
+
+=== [4] ATTACKER: bisa jalan? ===
+-rwxrwxrwx 1 codespace codespace 12758576 Aug 25 21:45 poc-attack/attacker/attacker
+--- jalankan 5 detik:
+EXIT CODE: 124
+
+=== [5] GETH: parlia.epoch di runtime? ===
+(tidak ada config dump)
+
+=== [6] PORTS: 31337 bebas? 8548 bebas? ===
+LISTEN 0      128          0.0.0.0:8548       0.0.0.0:*                                        
+LISTEN 0      4096               *:30311            *:*    users:(("geth0",pid=28846,fd=41))   
+
+=== [7] GENESIS: parlia.epoch ada? ===
+{
+  "epoch": 1000000
+}

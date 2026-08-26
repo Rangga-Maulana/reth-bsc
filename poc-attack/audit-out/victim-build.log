@@ -1,0 +1,102 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.51kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7-labs
+#2 ...
+
+#3 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7-labs
+#2 DONE 1.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1.7-labs@sha256:b99fecfe00268a8b556fad7d9c37ee25d716ae08a5d7320e6d51c4dd83246894
+#4 resolve docker.io/docker/dockerfile:1.7-labs@sha256:b99fecfe00268a8b556fad7d9c37ee25d716ae08a5d7320e6d51c4dd83246894 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/ubuntu:latest
+#5 ...
+
+#6 [auth] library/ubuntu:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [auth] lukemathwalker/cargo-chef:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [internal] load metadata for docker.io/lukemathwalker/cargo-chef:latest-rust-1
+#8 DONE 1.3s
+
+#5 [internal] load metadata for docker.io/library/ubuntu:latest
+#5 DONE 1.3s
+
+#9 [internal] load .dockerignore
+#9 transferring context: 117B done
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 ...
+
+#11 [chef 1/3] FROM docker.io/lukemathwalker/cargo-chef:latest-rust-1@sha256:d21902576546863995017609e991178939e6f151f6b35fb00f3c0fa97a616ef5
+#11 resolve docker.io/lukemathwalker/cargo-chef:latest-rust-1@sha256:d21902576546863995017609e991178939e6f151f6b35fb00f3c0fa97a616ef5 0.1s done
+#11 DONE 0.1s
+
+#12 [runtime 1/4] FROM docker.io/library/ubuntu:latest@sha256:2260313b31c8c011cd2eebe728008efac1b3982be73eb71348ea2648d2c0e09b
+#12 resolve docker.io/library/ubuntu:latest@sha256:2260313b31c8c011cd2eebe728008efac1b3982be73eb71348ea2648d2c0e09b 0.1s done
+#12 DONE 0.1s
+
+#10 [internal] load build context
+#10 transferring context: 65.02kB 0.2s done
+#10 DONE 0.2s
+
+#13 [chef 2/3] WORKDIR /app
+#13 CACHED
+
+#14 [chef 3/3] RUN apt-get update && apt-get -y upgrade && apt-get install -y libclang-dev pkg-config
+#14 CACHED
+
+#15 [planner 1/2] COPY --exclude=.git --exclude=dist . .
+#15 DONE 2.3s
+
+#16 [planner 2/2] RUN cargo chef prepare --recipe-path recipe.json
+#16 DONE 5.1s
+
+#17 [builder 1/5] COPY --from=planner /app/recipe.json recipe.json
+#17 CACHED
+
+#18 [builder 2/5] RUN cargo chef cook --profile release --features "jemalloc,asm-keccak" --recipe-path recipe.json
+#18 CACHED
+
+#19 [builder 3/5] COPY --exclude=dist . .
+#19 DONE 0.5s
+
+#20 [builder 4/5] RUN cargo build --bin reth-bsc --profile release --features "jemalloc,asm-keccak"
+#20 36.47    Compiling reth_bsc v0.1.0 (/app)
+#20 781.6     Finished `release` profile [optimized] target(s) in 13m 01s
+#20 781.6 warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+#20 781.6 note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+#20 DONE 784.0s
+
+#21 [builder 5/5] RUN cp /app/target/release/reth-bsc /app/reth-bsc
+#21 DONE 3.6s
+
+#22 [runtime 3/4] COPY --from=builder /app/reth-bsc /usr/local/bin
+#22 CACHED
+
+#23 [runtime 2/4] WORKDIR /app
+#23 CACHED
+
+#24 [runtime 4/4] COPY LICENSE* ./
+#24 CACHED
+
+#25 exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:38d7cd6a7a796874979cfcc2c9e60e8b179f84cd21e8c8f393ac549c32296bf8 done
+#25 exporting config sha256:e738658a4d184ed6a556df767b201557fe80127519a48d519e57f212c976cf03 done
+#25 exporting attestation manifest sha256:8f9038b1686fd1439af974a823b9fbbfba86cfbb42cf25ac036508bd4d5abfaf 0.0s done
+#25 exporting manifest list sha256:c651653de7efea1af854ca7bec2bf8d85146e37639aa814d5d482c1505ade25b 0.0s done
+#25 naming to docker.io/library/reth-bsc-poc:latest done
+#25 unpacking to docker.io/library/reth-bsc-poc:latest 0.0s done
+#25 DONE 0.1s

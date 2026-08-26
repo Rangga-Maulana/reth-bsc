@@ -1,0 +1,41 @@
+=== HAPUS --override.epoch ===
+Sisa override flags:
+        --override.immutabilitythreshold ${FullImmutabilityThreshold} \
+        --override.breatheblockinterval ${BreatheBlockInterval} \
+        --override.minforblobrequest ${MinBlocksForBlobRequests} \
+        --override.defaultextrareserve ${DefaultExtraReserveForBlobRequests} \
+
+=== CLUSTER_RESET + RUN ===
+[0/9] Prereq & toolchain bootstrap...
+    Binary victim belum ada — 'make build' host (log: /workspaces/reth-bsc/poc-attack/audit-out/victim-make.log)
+    WARN: make build gagal — lanjut via docker build (log: /workspaces/reth-bsc/poc-attack/audit-out/victim-make.log)
+    reth-bsc: /workspaces/reth-bsc  binary: <docker build>
+[1/9] Build attacker (go build, host)...
+[2/9] node-deploy: install deps + build create-validator...
+    bsc_cluster.sh reset — genesis + build geth + start 3 validator (15-40 menit pertama kali)...
+[3/9] Discovery: genesis + enode validator + quorum...
+    [discovery 1] genesis=OK enodes=3
+    genesis : /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/genesis.json
+    enode[0]: enode://4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b@127.0.0.1:30313
+    validator(N)=3 -> QUORUM=2
+    victim RPC: http://127.0.0.1:8546 (victim p2p 30403, attacker p2p 31337)
+[4/9] Start VICTIM (reth-bsc)...
+    mode docker (build Dockerfile resmi reth-bsc; 20-60 menit pertama kali)...
+[5/9] CHECKPOINT: tunggu victim sinkron dari validator cluster...
+    victim di blok 8
+[6/9] CHECKPOINT-1: verifikasi finality organik bergerak (normal flow)...
+{"phase":"checkpoint1","finalized_before":-1,"finalized_after":-1,"validators":3,"quorum":2,"genesis":"/workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/genesis.json"}
+    !! CHECKPOINT-1 GAGAL dalam 90s — window mungkin tertutup (keterbatasan setup). Run tetap dilanjutkan untuk transkrip jujur.
+[7/9] BEFORE snapshot:
+{"jsonrpc":"2.0","id":1,"result":null}
+{"jsonrpc":"2.0","id":1,"result":null}
+{"jsonrpc":"2.0","id":1,"result":null}
+[8/9] Jalankan ATTACKER (OBSERVE -> CONTROL -> ATTACK -> PERSIST -> FORENSIC)...
+ATTACKER STARTED
+[9/9] AFTER snapshot:
+{"jsonrpc":"2.0","id":1,"result":null}
+====================================================================
+HASIL: attacker exit=1 (anomali) — baca /workspaces/reth-bsc/poc-attack/audit-out/attack-transcript.log
+Artefak : /workspaces/reth-bsc/poc-attack/audit-out/
+Teardown: ./poc.sh clean
+====================================================================

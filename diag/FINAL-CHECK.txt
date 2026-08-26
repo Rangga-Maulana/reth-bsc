@@ -1,0 +1,18 @@
+=== VICTIM: finality/forkchoice logs ===
+[2m2026-08-26T08:33:08.631987Z[0m [32m INFO[0m [2mreth_bsc::node::engine[0m[2m:[0m Mining is disabled in configuration
+[2m2026-08-26T08:33:08.661219Z[0m [32m INFO[0m [2mreth_bsc::node::consensus[0m[2m:[0m Succeed to create a separate database instance for persistent snapshots
+[2m2026-08-26T08:33:08.661242Z[0m [32m INFO[0m [2mreth_bsc::node::consensus[0m[2m:[0m Succeed to create EnhancedDbSnapshotProvider with backward walking capability
+[2m2026-08-26T08:33:08.666697Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Consensus engine initialized
+[2m2026-08-26T08:33:08.666735Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Engine API handler initialized
+[2m2026-08-26T08:33:08.669324Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register Parlia RPC API
+[2m2026-08-26T08:33:08.669403Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register MEV RPC API
+[2m2026-08-26T08:33:08.669470Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register Miner RPC API
+[2m2026-08-26T08:33:08.669707Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register BSC Eth extension API
+[2m2026-08-26T08:33:08.669817Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register Blob RPC API
+[2m2026-08-26T08:33:08.669865Z[0m [32m INFO[0m [2mreth_bsc[0m[2m:[0m Succeed to register eth_config (EIP-7910) API
+[2m2026-08-26T08:33:08.673505Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Starting consensus engine
+
+=== VICTIM: vote pool logs ===
+
+=== VICTIM: current state ===
+block: peers: finalized: 

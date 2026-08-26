@@ -1,0 +1,128 @@
+=== VICTIM STATE ===
+block: peers: 
+=== VICTIM LOG (30 baris, semua, tanpa filter) ===
+[2m2026-08-25T22:33:36.047920Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:33:39.047259Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:33:40.999782Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b
+[2m2026-08-25T22:33:40.999938Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0x4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b
+[2m2026-08-25T22:33:40.999873Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T22:33:41.000139Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T22:33:41.000172Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T22:33:41.000182Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T22:33:41.000487Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T22:33:41.000571Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T22:33:42.047440Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:33:45.040845Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-25T22:33:45.048056Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:33:48.047956Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:33:51.003135Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T22:33:51.003167Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0xb78cba3067e3043e0d6b72931c29ae463c10533b149bdc23de54304cacf5f434e903ae2b8d4485f1ad103e6882301a77f03b679a51e169ab4afcab635cb614c2
+[2m2026-08-25T22:33:51.003269Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T22:33:51.003284Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T22:33:51.047446Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:33:54.047323Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:33:57.047540Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:34:00.047677Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:34:03.047940Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:34:06.047415Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:34:09.047477Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-25T22:34:10.999879Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Unsupported bsc v1 by peer, direction: outgoing, peer_id: 0xc1362b6d4a9693d9372c0c82f3186bfb9383a6ffe3e147507e5515474e61bf192cbf0599a7a00b878cc154582b96174cc6d53cccdcd88d110f721d6b30443388
+[2m2026-08-25T22:34:11.000275Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Into connection, direction: outgoing, peer_id: 0xc1362b6d4a9693d9372c0c82f3186bfb9383a6ffe3e147507e5515474e61bf192cbf0599a7a00b878cc154582b96174cc6d53cccdcd88d110f721d6b30443388
+[2m2026-08-25T22:34:11.000414Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame
+[2m2026-08-25T22:34:11.000468Z[0m [34mDEBUG[0m [2mbsc_protocol[0m[2m:[0m Handshake not completed, processing handshake frame, msg_id: 0
+[2m2026-08-25T22:34:12.047879Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+
+=== MINER STATE ===
+block: 0xe8d
+validator proses: 3
+
+=== DEPLOY RESET LOG (20 baris terakhir) ===
+    │
+472 │             votingPower = (2000 + uint64(i) * 2 + 1) * 1e8;
+    │                                   ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+Generate genesis of dev environment successfully
+[genesis_surgery v7c] 11 forks + parlia.epoch=1000000 ft=1787695573
+send createValidator. Tx hash: 0x3cdad98fc124d03449800e7f624c6b2faf9b90e5868217ff69b311b3a7addd96
+  WARN: register validator0 gagal (non-fatal)
+send createValidator. Tx hash: 0x6f28179872838f07df2bdf268ffab03bcf8c04d452557c7e1dd6a7ab0c74595a
+  WARN: register validator1 gagal (non-fatal)
+send createValidator. Tx hash: 0xb88b2984c1bf909389561756f96995721bda9d70a9c7c4e043efd52904a15add
+  WARN: register validator2 gagal (non-fatal)
+
+=== GENESIS CONFIG ===
+{
+  "ramanujanBlock": 1000000,
+  "parlia": {
+    "epoch": 1000000
+  },
+  "shanghaiTime": 1787695573,
+  "cancunTime": 1787695573,
+  "pragueTime": 1787695573,
+  "maxwellTime": null,
+  "fermiTime": null
+}
+
+=== GETH STARTUP CONFIG (dari bsc.log) ===
+t=08-25|22:05:51.258 lvl=info msg=Parlia chainConfig="{ChainID: 714, Engine: parlia, Homestead: 0 DAO: <nil> DAOSupport: false EIP150: 0 EIP155: 0 EIP158: 0 Byzantium: 0 Constantinople: 0 Petersburg: 0 Istanbul: 0, Muir Glacier: 0, Ramanujan: 0, Niels: 0, MirrorSync: 1, Bruno: 1, Berlin: 8, YOLO v3: <nil>, CatalystBlock: <nil>, London: 8, ArrowGlacier: <nil>, MergeFork:<nil>, Euler: 2, Gibbs: 4, Nano: 3, Moran: 3, Planck: 5,Luban: 6, Plato: 7, Hertz: 8, Hertzfix: 8, ShanghaiTime: 0, KeplerTime: 0, FeynmanTime: 0, FeynmanFixTime: 0, CancunTime: 0, HaberTime: 0, HaberFixTime: 0, BohrTime: 0, PascalTime: 0, PragueTime: 0, LorentzTime: 0, MaxwellTime: 0, FermiTime: 0, OsakaTime: <nil>, MendelTime: <nil>, PasteurTime: <nil>, BPO1Time: <nil>, BPO2Time: <nil>}"
+
+=== ATTACKER BINARY ===
+-rwxrwxrwx 1 codespace codespace 12758576 Aug 25 22:05 poc-attack/attacker/attacker
+--- ldd:
+	linux-vdso.so.1 (0x00007ffdb918d000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e65f68a5000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007e65f6ac0000)
+--- run 5s dengan file redirect:
+exit: 124
+--- output file content:
+
+=== BSC_CLUSTER.SH: override flags ===
+220:        --override.immutabilitythreshold ${FullImmutabilityThreshold} \
+221:        --override.breatheblockinterval ${BreatheBlockInterval} \
+222:        --override.minforblobrequest ${MinBlocksForBlobRequests} \
+223:        --override.defaultextrareserve ${DefaultExtraReserveForBlobRequests} \
+
+=== SURGERY HEREDOC: konten penuh ===
+  cat > "$DEPLOY_DIR/genesis_surgery.py" <<'SURGEOF'
+import json, os, re, sys, time
+p = sys.argv[1]
+deploy = os.path.dirname(os.path.dirname(os.path.abspath(p)))
+g = json.load(open(p)); cfg = g.setdefault("config", {})
+ft = None
+try:
+    m = re.search(r"passedHardforkTime\s+(\d+)",
+                  open(os.path.join(deploy, ".local/node0/hardforkTime.txt")).read())
+    if m: ft = int(m.group(1))
+except Exception:
+    pass
+if ft is None: ft = int(time.time()) + 40
+# v5: semua *Time = ft -> fork inactive di genesis ts -> omit post-merge fields -> hash = 0xece4
+for k in list(cfg.keys()):
+    if k.endswith("Time"):
+        cfg[k] = ft + 10 if k == "pasteurTime" else ft
+# v6: hapus 5 fork reth v0.1.1 tidak kenali -> forkid CRC match (11 forks both sides)
+for k in ("maxwellTime", "fermiTime", "osakaTime", "mendelTime", "pasteurTime"):
+    cfg.pop(k, None)
+# v7c: parlia.epoch = 1000000 -> tidak ada epoch block di PoC range (0-4000) -> headers validate OK
+#      DI DALAM parlia section (bukan top-level config) -> geth & reth baca sama -> forkid tidak rusak
+parlia = cfg.setdefault("parlia", {})
+parlia["epoch"] = 1000000
+cfg["ramanujanBlock"] = 1000000  # v8: disable Ramanujan → no ms block-time validation
+json.dump(g, open(p, "w"), indent=2)
+open(os.path.join(deploy, ".genesis-surgery-v7c"), "w").write(str(ft))
+print("[genesis_surgery v7c] 11 forks + parlia.epoch=1000000 ft=%d" % ft)
+
+SURGEOF
+
+=== VALIDATOR ALIVE ===
+codespa+   39800       1  9 22:05 pts/0    00:02:44 /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth0 --config /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/config.toml --datadir /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0 --nodekey /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/nodekey --rpc.allow-unprotected-txs --allow-insecure-unlock --ws --ws.addr 0.0.0.0 --ws.port 8545 --http --http.addr 0.0.0.0 --http.port 8545 --http.corsdomain * --metrics --metrics.addr localhost --metrics.port 6060 --pprof --pprof.addr localhost --pprof.port 7060 --gcmode full --syncmode full --monitor.maliciousvote --rialtohash 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee --override.immutabilitythreshold 2048 --override.breatheblockinterval 1200 --override.minforblobrequest 576 --override.defaultextrareserve 32 --mine --vote --unlock 0xbcdd0d2cda5f6423e57b6a4dcd75decbe31aecf0 --miner.etherbase 0xbcdd0d2cda5f6423e57b6a4dcd75decbe31aecf0 --password /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/password.txt --blspassword /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/password.txt
+codespa+   39812       1  9 22:05 pts/0    00:02:50 /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth1 --config /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/config.toml --datadir /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1 --nodekey /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth/nodekey --rpc.allow-unprotected-txs --allow-insecure-unlock --ws --ws.addr 0.0.0.0 --ws.port 8547 --http --http.addr 0.0.0.0 --http.port 8547 --http.corsdomain * --metrics --metrics.addr localhost --metrics.port 6062 --pprof --pprof.addr localhost --pprof.port 7062 --gcmode full --syncmode full --monitor.maliciousvote --rialtohash 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee --override.immutabilitythreshold 2048 --override.breatheblockinterval 1200 --override.minforblobrequest 576 --override.defaultextrareserve 32 --mine --vote --unlock 0xbbd1acc20bd8304309d31d8fd235210d0efc049d --miner.etherbase 0xbbd1acc20bd8304309d31d8fd235210d0efc049d --password /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/password.txt --blspassword /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/password.txt
+codespa+   39824       1  9 22:05 pts/0    00:02:51 /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth2 --config /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/config.toml --datadir /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2 --nodekey /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth/nodekey --rpc.allow-unprotected-txs --allow-insecure-unlock --ws --ws.addr 0.0.0.0 --ws.port 8549 --http --http.addr 0.0.0.0 --http.port 8549 --http.corsdomain * --metrics --metrics.addr localhost --metrics.port 6064 --pprof --pprof.addr localhost --pprof.port 7064 --gcmode full --syncmode full --monitor.maliciousvote --rialtohash 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee --override.immutabilitythreshold 2048 --override.breatheblockinterval 1200 --override.minforblobrequest 576 --override.defaultextrareserve 32 --mine --vote --unlock 0x5e2a531a825d8b61bcc305a35a7433e9a8920f0f --miner.etherbase 0x5e2a531a825d8b61bcc305a35a7433e9a8920f0f --password /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/password.txt --blspassword /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/password.txt

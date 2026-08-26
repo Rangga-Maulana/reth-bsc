@@ -1,0 +1,63 @@
+[0/9] Prereq & toolchain bootstrap...
+    Binary victim belum ada — 'make build' host (log: /workspaces/reth-bsc/poc-attack/audit-out/victim-make.log)
+    WARN: make build gagal — lanjut via docker build (log: /workspaces/reth-bsc/poc-attack/audit-out/victim-make.log)
+    reth-bsc: /workspaces/reth-bsc  binary: <docker build>
+[1/9] Build attacker (go build, host)...
+[2/9] node-deploy: install deps + build create-validator...
+    bsc_cluster.sh reset — genesis + build geth + start 3 validator (15-40 menit pertama kali)...
+[3/9] Discovery: genesis + enode validator + quorum...
+    [discovery 1] genesis=OK enodes=3
+    genesis : /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/genesis.json
+    enode[0]: enode://4c983187454c632312d35ccbbb5b801ec0081c202eb2fa4a506e218492f46312285c66aa7b470b43a1d0f90e1a1c7247e3ad2c6971ae8bcda9ad063f9c54af6b@127.0.0.1:30313
+    validator(N)=3 -> QUORUM=2
+    victim RPC: http://127.0.0.1:8548 (victim p2p 30403, attacker p2p 31337)
+[4/9] Start VICTIM (reth-bsc)...
+    mode docker (build Dockerfile resmi reth-bsc; 20-60 menit pertama kali)...
+[5/9] CHECKPOINT: tunggu victim sinkron dari validator cluster...
+FATAL: victim tidak sinkron (blok=0).
+--- victim log:
+[2m2026-08-26T08:39:20.674886Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:23.674818Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:26.668108Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-26T08:39:26.675250Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:29.674530Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:32.675110Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:35.675449Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:38.675134Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:41.674628Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:44.674627Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:47.674849Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:50.674516Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:53.675514Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:56.674660Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:39:59.674832Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:02.674744Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:05.675296Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:08.674529Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:11.675137Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:14.674536Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:17.674756Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:20.674805Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:23.675457Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:26.675413Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:29.674862Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:32.675211Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:35.674914Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:38.675238Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:41.668308Z[0m [32m INFO[0m [2mreth::cli[0m[2m:[0m Status [3mconnected_peers[0m[2m=[0m0 [3mlatest_block[0m[2m=[0m0
+[2m2026-08-26T08:40:41.675449Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:44.675249Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:47.675341Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:50.675152Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:53.675120Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:56.675359Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:40:59.674780Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:41:02.674648Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:41:05.675449Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:41:08.675157Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+[2m2026-08-26T08:41:11.674588Z[0m [34mDEBUG[0m [2mbsc::block_import[0m[2m:[0m Skip head announce: local best_block_number is 0
+--- net_peerCount:
+{"jsonrpc":"2.0","id":1,"result":"0x0"}
+--- genesis hash victim vs miner(8545):
+0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
