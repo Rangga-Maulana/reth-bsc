@@ -1,4 +1,3 @@
-cat << 'EOF_POC' > poc.sh
 #!/usr/bin/env bash
 # ============================================================================
 # poc.sh — ONE-SHOT PoC: Premature Finality via Unverified P2P Vote Injection
@@ -901,4 +900,3 @@ echo "Artefak : $OUT/"
 echo "Teardown: ./poc.sh clean"
 echo "===================================================================="
 exit "${ARC:-3}"
-EOF_POC
