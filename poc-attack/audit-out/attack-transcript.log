@@ -1,0 +1,115 @@
+ATTACKER STARTED
+ENODE: enode://102c841133c3e5f1b8517b7a6dd99035e368469365e60be1d9fa4e1b8dea5ccf0b026e4bcceb756b20c430e315f6207ea22b19e116d84a1ed81ce158d460ceaf@127.0.0.1:31337
+DEBUG[08-26|18:00:30.201] TCP listener up                          addr=[::]:31337
+INFO [08-26|18:00:30.202] New local node record                    seq=1,787,767,230,201 id=b72e88f2bd040339 ip=127.0.0.1 udp=0 tcp=31337
+INFO [08-26|18:00:30.202] Started P2P networking                   self="enode://102c841133c3e5f1b8517b7a6dd99035e368469365e60be1d9fa4e1b8dea5ccf0b026e4bcceb756b20c430e315f6207ea22b19e116d84a1ed81ce158d460ceaf@127.0.0.1:31337?discport=0"
+INFO [08-26|18:00:30.204] admin_addPeer                            result=true
+INFO [08-26|18:00:30.906] admin_addPeer                            result=true
+INFO [08-26|18:00:31.607] admin_addPeer                            result=true
+TRACE[08-26|18:00:32.287] Accepted connection                      addr=127.0.0.1:52050
+DEBUG[08-26|18:00:32.289] Adding p2p peer                          peercount=1 id=49c0cadc7c3d50d9 conn=inbound addr=127.0.0.1:52050 name=reth-bsc/v0.1.0-unkn...
+TRACE[08-26|18:00:32.289] Starting protocol bsc/2                  id=49c0cadc7c3d50d9 conn=inbound
+TRACE[08-26|18:00:32.289] Starting protocol eth/68                 id=49c0cadc7c3d50d9 conn=inbound
+WARN [08-26|18:00:32.289] "bsc/2 handshake ESTABLISHED — NOL autentikasi" peer=49c0cadc7c3d50d9
+INFO [08-26|18:00:32.289] sync-dump diterima dari victim           votes=15 attacker_hits=0
+INFO [08-26|18:00:32.289] eth/68 status MIRRORED                   network=714
+ARMED: 2
+WARN [08-26|18:00:32.308] "=== FASE 1: OBSERVE (normal flow — LOGIC_GATE_4) ===" 
+INFO [08-26|18:00:33.039] window                                   phase=observe head=213 fin_before=212 fin_after=213 premature_forged=false late_or_organic=false
+INFO [08-26|18:00:36.079] window                                   phase=observe head=214 fin_before=213 fin_after=214 premature_forged=false late_or_organic=false
+INFO [08-26|18:00:39.121] window                                   phase=observe head=215 fin_before=214 fin_after=215 premature_forged=false late_or_organic=false
+INFO [08-26|18:00:42.041] window                                   phase=observe head=216 fin_before=215 fin_after=216 premature_forged=false late_or_organic=false
+DEBUG[08-26|18:00:42.290] Removing p2p peer                        peercount=0 id=49c0cadc7c3d50d9 duration=10.001s req=false err=EOF
+INFO [08-26|18:00:42.291] Looking for peers                        peercount=0 tried=0 static=0
+TRACE[08-26|18:00:42.291] Accepted connection                      addr=127.0.0.1:36288
+DEBUG[08-26|18:00:42.292] Adding p2p peer                          peercount=1 id=49c0cadc7c3d50d9 conn=inbound addr=127.0.0.1:36288 name=reth-bsc/v0.1.0-unkn...
+TRACE[08-26|18:00:42.292] Starting protocol bsc/2                  id=49c0cadc7c3d50d9 conn=inbound
+TRACE[08-26|18:00:42.293] Starting protocol eth/68                 id=49c0cadc7c3d50d9 conn=inbound
+WARN [08-26|18:00:42.293] "bsc/2 handshake ESTABLISHED — NOL autentikasi" peer=49c0cadc7c3d50d9
+INFO [08-26|18:00:42.293] sync-dump diterima dari victim           votes=27 attacker_hits=0
+INFO [08-26|18:00:42.294] eth/68 status MIRRORED                   network=714
+INFO [08-26|18:00:45.083] window                                   phase=observe head=217 fin_before=216 fin_after=217 premature_forged=false late_or_organic=false
+INFO [08-26|18:00:48.125] window                                   phase=observe head=218 fin_before=217 fin_after=218 premature_forged=false late_or_organic=false
+WARN [08-26|18:00:48.125] "CHECKPOINT-1 OK — finality organik bergerak; window steady-state TERBUKA" 
+WARN [08-26|18:00:48.125] "=== FASE 2: CONTROL (target_hash acak — harus no-op) ===" 
+INFO [08-26|18:00:51.044] window                                   phase=control head=219 fin_before=218 fin_after=219 premature_forged=false late_or_organic=false
+DEBUG[08-26|18:00:52.294] Removing p2p peer                        peercount=0 id=49c0cadc7c3d50d9 duration=10.002s req=false err=EOF
+INFO [08-26|18:00:52.294] Looking for peers                        peercount=0 tried=0 static=0
+TRACE[08-26|18:00:52.294] Accepted connection                      addr=127.0.0.1:38260
+DEBUG[08-26|18:00:52.296] Adding p2p peer                          peercount=1 id=49c0cadc7c3d50d9 conn=inbound addr=127.0.0.1:38260 name=reth-bsc/v0.1.0-unkn...
+TRACE[08-26|18:00:52.296] Starting protocol bsc/2                  id=49c0cadc7c3d50d9 conn=inbound
+TRACE[08-26|18:00:52.296] Starting protocol eth/68                 id=49c0cadc7c3d50d9 conn=inbound
+WARN [08-26|18:00:52.296] "bsc/2 handshake ESTABLISHED — NOL autentikasi" peer=49c0cadc7c3d50d9
+INFO [08-26|18:00:52.296] eth/68 status MIRRORED                   network=714
+INFO [08-26|18:00:52.296] sync-dump diterima dari victim           votes=40 attacker_hits=4
+INFO [08-26|18:00:54.084] window                                   phase=control head=220 fin_before=219 fin_after=220 premature_forged=false late_or_organic=false
+INFO [08-26|18:00:57.127] window                                   phase=control head=221 fin_before=220 fin_after=221 premature_forged=false late_or_organic=false
+WARN [08-26|18:00:57.127] "NEGATIVE CONTROL OK — vote target salah tidak mengubah finality" 
+WARN [08-26|18:00:57.127] "=== FASE 3: ATTACK (quorum envelope garbage per head, 0 signature valid) ===" 
+INFO [08-26|18:01:00.046] window                                   phase=attack  head=222 fin_before=221 fin_after=222 premature_forged=false late_or_organic=false
+DEBUG[08-26|18:01:02.298] Removing p2p peer                        peercount=0 id=49c0cadc7c3d50d9 duration=10.002s req=false err=EOF
+INFO [08-26|18:01:02.298] Looking for peers                        peercount=0 tried=0 static=0
+TRACE[08-26|18:01:02.298] Accepted connection                      addr=127.0.0.1:48824
+DEBUG[08-26|18:01:02.300] Adding p2p peer                          peercount=1 id=49c0cadc7c3d50d9 conn=inbound addr=127.0.0.1:48824 name=reth-bsc/v0.1.0-unkn...
+TRACE[08-26|18:01:02.300] Starting protocol bsc/2                  id=49c0cadc7c3d50d9 conn=inbound
+TRACE[08-26|18:01:02.301] Starting protocol eth/68                 id=49c0cadc7c3d50d9 conn=inbound
+WARN [08-26|18:01:02.301] "bsc/2 handshake ESTABLISHED — NOL autentikasi" peer=49c0cadc7c3d50d9
+INFO [08-26|18:01:02.301] sync-dump diterima dari victim           votes=55 attacker_hits=10
+INFO [08-26|18:01:02.302] eth/68 status MIRRORED                   network=714
+INFO [08-26|18:01:03.088] window                                   phase=attack  head=223 fin_before=222 fin_after=223 premature_forged=false late_or_organic=false
+INFO [08-26|18:01:06.133] window                                   phase=attack  head=224 fin_before=223 fin_after=224 premature_forged=false late_or_organic=false
+INFO [08-26|18:01:09.051] window                                   phase=attack  head=225 fin_before=224 fin_after=225 premature_forged=false late_or_organic=false
+INFO [08-26|18:01:12.091] window                                   phase=attack  head=226 fin_before=225 fin_after=226 premature_forged=false late_or_organic=false
+DEBUG[08-26|18:01:12.303] Removing p2p peer                        peercount=0 id=49c0cadc7c3d50d9 duration=10.002s req=false err=EOF
+TRACE[08-26|18:01:12.303] Accepted connection                      addr=127.0.0.1:52474
+INFO [08-26|18:01:12.303] Looking for peers                        peercount=0 tried=0 static=0
+DEBUG[08-26|18:01:12.304] Adding p2p peer                          peercount=1 id=49c0cadc7c3d50d9 conn=inbound addr=127.0.0.1:52474 name=reth-bsc/v0.1.0-unkn...
+TRACE[08-26|18:01:12.304] Starting protocol eth/68                 id=49c0cadc7c3d50d9 conn=inbound
+TRACE[08-26|18:01:12.304] Starting protocol bsc/2                  id=49c0cadc7c3d50d9 conn=inbound
+WARN [08-26|18:01:12.304] "bsc/2 handshake ESTABLISHED — NOL autentikasi" peer=49c0cadc7c3d50d9
+INFO [08-26|18:01:12.304] sync-dump diterima dari victim           votes=75 attacker_hits=18
+INFO [08-26|18:01:12.305] eth/68 status MIRRORED                   network=714
+INFO [08-26|18:01:15.133] window                                   phase=attack  head=227 fin_before=226 fin_after=227 premature_forged=false late_or_organic=false
+WARN [08-26|18:01:15.133] TIDAK ada forge prematur teramati        late_only=0 note="window tertutup / CHECKPOINT-1 gagal"
+WARN [08-26|18:01:15.133] "=== FASE 4: PERSIST (injeksi DIHENTIKAN — poison dibaca ulang import-path?) ===" 
+INFO [08-26|18:01:18.053] window                                   phase=persist head=228 fin_before=227 fin_after=228 premature_forged=false late_or_organic=false
+INFO [08-26|18:01:21.093] window                                   phase=persist head=229 fin_before=228 fin_after=229 premature_forged=false late_or_organic=false
+DEBUG[08-26|18:01:22.306] Removing p2p peer                        peercount=0 id=49c0cadc7c3d50d9 duration=10.001s req=false err=EOF
+INFO [08-26|18:01:22.306] Looking for peers                        peercount=0 tried=0 static=0
+TRACE[08-26|18:01:22.306] Accepted connection                      addr=127.0.0.1:46226
+DEBUG[08-26|18:01:22.307] Adding p2p peer                          peercount=1 id=49c0cadc7c3d50d9 conn=inbound addr=127.0.0.1:46226 name=reth-bsc/v0.1.0-unkn...
+TRACE[08-26|18:01:22.307] Starting protocol bsc/2                  id=49c0cadc7c3d50d9 conn=inbound
+TRACE[08-26|18:01:22.307] Starting protocol eth/68                 id=49c0cadc7c3d50d9 conn=inbound
+WARN [08-26|18:01:22.307] "bsc/2 handshake ESTABLISHED — NOL autentikasi" peer=49c0cadc7c3d50d9
+INFO [08-26|18:01:22.308] sync-dump diterima dari victim           votes=84 attacker_hits=18
+INFO [08-26|18:01:22.309] eth/68 status MIRRORED                   network=714
+INFO [08-26|18:01:24.134] window                                   phase=persist head=230 fin_before=229 fin_after=230 premature_forged=false late_or_organic=false
+INFO [08-26|18:01:27.052] window                                   phase=persist head=231 fin_before=230 fin_after=231 premature_forged=false late_or_organic=false
+INFO [08-26|18:01:30.092] window                                   phase=persist head=232 fin_before=231 fin_after=232 premature_forged=false late_or_organic=false
+DEBUG[08-26|18:01:32.309] Removing p2p peer                        peercount=0 id=49c0cadc7c3d50d9 duration=10.002s req=false err=EOF
+INFO [08-26|18:01:32.309] Looking for peers                        peercount=0 tried=0 static=0
+TRACE[08-26|18:01:32.310] Accepted connection                      addr=127.0.0.1:35428
+DEBUG[08-26|18:01:32.311] Adding p2p peer                          peercount=1 id=49c0cadc7c3d50d9 conn=inbound addr=127.0.0.1:35428 name=reth-bsc/v0.1.0-unkn...
+TRACE[08-26|18:01:32.311] Starting protocol bsc/2                  id=49c0cadc7c3d50d9 conn=inbound
+TRACE[08-26|18:01:32.311] Starting protocol eth/68                 id=49c0cadc7c3d50d9 conn=inbound
+WARN [08-26|18:01:32.311] "bsc/2 handshake ESTABLISHED — NOL autentikasi" peer=49c0cadc7c3d50d9
+INFO [08-26|18:01:32.311] eth/68 status MIRRORED                   network=714
+INFO [08-26|18:01:32.312] sync-dump diterima dari victim           votes=93 attacker_hits=18
+INFO [08-26|18:01:33.015] window                                   phase=persist head=233 fin_before=232 fin_after=232 premature_forged=false late_or_organic=false
+INFO [08-26|18:01:36.059] window                                   phase=persist head=234 fin_before=232 fin_after=234 premature_forged=false late_or_organic=false
+INFO [08-26|18:01:39.101] window                                   phase=persist head=235 fin_before=234 fin_after=235 premature_forged=false late_or_organic=false
+WARN [08-26|18:01:39.101] PERSIST RESULT                           finalized_sequence="[227 228 229 230 231 232 232 234]" flapping=false note="flapping = finality view inkonsisten antar-FCU (poison vs snapshot)"
+WARN [08-26|18:01:39.101] "=== FASE 5: FORENSIC (drop session -> re-add -> baca sync-dump victim) ===" 
+TRACE[08-26|18:01:39.101] Protocol bsc/2 failed                    id=49c0cadc7c3d50d9 conn=inbound err="cancelled for forensic reconnect"
+DEBUG[08-26|18:01:39.101] Removing p2p peer                        peercount=0 id=49c0cadc7c3d50d9 duration=6.790s  req=false err="cancelled for forensic reconnect"
+INFO [08-26|18:01:41.102] admin_addPeer                            result=true
+INFO [08-26|18:01:41.803] admin_addPeer                            result=true
+TRACE[08-26|18:01:42.313] Accepted connection                      addr=127.0.0.1:50568
+DEBUG[08-26|18:01:42.314] Adding p2p peer                          peercount=1 id=49c0cadc7c3d50d9 conn=inbound addr=127.0.0.1:50568 name=reth-bsc/v0.1.0-unkn...
+TRACE[08-26|18:01:42.314] Starting protocol bsc/2                  id=49c0cadc7c3d50d9 conn=inbound
+TRACE[08-26|18:01:42.314] Starting protocol eth/68                 id=49c0cadc7c3d50d9 conn=inbound
+INFO [08-26|18:01:42.314] Looking for peers                        peercount=1 tried=0 static=0
+WARN [08-26|18:01:42.314] "bsc/2 handshake ESTABLISHED — NOL autentikasi" peer=49c0cadc7c3d50d9
+INFO [08-26|18:01:42.315] eth/68 status MIRRORED                   network=714
+INFO [08-26|18:01:42.315] sync-dump diterima dari victim           votes=105 attacker_hits=18
+ERROR[08-26|18:01:42.504] >>> VICTIM RETRANSMISI ENVELOPE TAK-TERVERIFIKASI (BUKTI WIRE) <<< votes_disinkronkan=105 attacker_envelope_hits=18 note="sync_pending_votes_to_peer menyiarkan ulang isi pool (termasuk vote sampah) ke peer baru"

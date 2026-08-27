@@ -1,0 +1,306 @@
+Already up to date.
+go run build/ci.go install ./cmd/geth
+>>> /usr/local/go/bin/go build -ldflags "--buildid=none -X github.com/ethereum/go-ethereum/internal/version.gitCommit=c5533ab5b7244dc474add10740834417a2c605d7 -X github.com/ethereum/go-ethereum/internal/version.gitDate=20260813 -extldflags '-Wl,-z,stack-size=0x800000,--build-id=none,--strip-all'" -tags urfave_cli_no_docs,ckzg -trimpath -v -o /workspaces/reth-bsc/poc-attack/node-deploy/bsc/build/bin/geth ./cmd/geth
+# github.com/ethereum/go-ethereum/cmd/geth
+/usr/bin/ld: warning: static_code.o: missing .note.GNU-stack section implies executable stack
+/usr/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+Done building.
+Run "./build/bin/geth" to launch geth.
+Saved working directory and index state WIP on (no branch): 34618f6 Merge pull request #645 from bnb-chain/develop
+Submodule path 'genesis': checked out '041881a02475638b19f3d840871b7621cdebd8f8'
+HEAD is now at 34618f6 Merge pull request #645 from bnb-chain/develop
+Installing dependencies from lock file
+
+No dependencies to install or update
+
+up to date, audited 104 packages in 2s
+
+25 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (1 low, 2 moderate, 1 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+Cloning into 'lib/forge-std'...
+Note: switching to '2f112697506eab12d433a65fdc31a639548fe365'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Cloning into 'ds-test'...
+Updated 0 paths from 10d91c1
+Generate validators successfully
+Generate init holders successfully
+Warning: Found unknown `func_attrs_with_params_multiline` config key in section `fmt` defined in foundry.toml.
+No files changed, compilation skipped
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/extension/BSCValidatorSetTool.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/SizeOf.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/SafeMath.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/CmnPkg.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/BytesLib.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/RLPEncode.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/BytesToTypes.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/IStakeHub.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/ITokenHub.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/ICrossChain.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/IBSCValidatorSet.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/ISystemReward.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/IRelayerIncentivize.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/IRelayerHub.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/ILightClient.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/IApplication.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/IStaking.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/IBEP20.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/ISlashIndicator.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/IParamSubscriber.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/interface/0.6.x/IBSCValidatorSetV2.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/BSCValidatorSet.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/GovHub.sol
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/StakeHub.sol:404:13
+    │
+404 │         if (valInfo.updateTime + BREATHE_BLOCK_INTERVAL > block.timestamp) revert UpdateTooFrequently();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/StakeHub.sol:422:13
+    │
+422 │         if (valInfo.updateTime + BREATHE_BLOCK_INTERVAL > block.timestamp) revert UpdateTooFrequently();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/StakeHub.sol:445:13
+    │
+445 │         if (valInfo.updateTime + BREATHE_BLOCK_INTERVAL > block.timestamp) revert UpdateTooFrequently();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/StakeCredit.sol:163:17
+    │
+163 │             if (block.timestamp < request.unlockTime) {
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/StakeCredit.sol:273:17
+    │
+273 │             if (block.timestamp >= request.unlockTime) {
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/TokenHub.sol
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ test/Governor.t.sol:308:47
+    │
+308 │         uint64 INIT_MIN_PERIOD_AFTER_QUORUM = uint64(1 days / BLOCK_INTERVAL);
+    │                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/StakeHub.sol:470:13
+    │
+470 │         if (valInfo.updateTime + BREATHE_BLOCK_INTERVAL > block.timestamp) revert UpdateTooFrequently();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/StakeHub.sol:492:13
+    │
+492 │         if (valInfo.jailUntil > block.timestamp) revert JailTimeNotExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unchecked-call]: Low-level calls should check the success return value
+    ╭▸ contracts/StakeHub.sol:656:13
+    │
+656 │             SYSTEM_REWARD_ADDR.call{ value: msg.value }("");
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unchecked-call
+
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/TypesToBytes.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/MerkleProof.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/RLPDecode.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/lib/0.6.x/Memory.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/deprecated/Staking.sol
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/StakeHub.sol:703:49
+    │
+703 │         if (voteExpiration[voteAddress] != 0 && voteExpiration[voteAddress] + BREATHE_BLOCK_INTERVAL < block.timestamp)
+    │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/SystemReward.sol
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ test/TendermintLightClient.t.sol:13:41
+   │
+13 │         assertEq(lightClient.chainID(), bytes32("Binance-Chain-Tigris"));
+   │                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'bytes32' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ contracts/BSCGovernor.sol:46:60
+   │
+46 │     uint64 private constant INIT_MIN_PERIOD_AFTER_QUORUM = uint64(1 minutes / BLOCK_INTERVAL);
+   │                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/System.sol
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/StakeHub.sol:737:20
+    │
+737 │                 && consensusExpiration[consensusAddress] + BREATHE_BLOCK_INTERVAL < block.timestamp
+    │                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/StakeHub.sol:1242:13
+     │
+1242 │         if (jailUntil > block.timestamp) {
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/SlashIndicator.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/deprecated/CrossChain.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/deprecated/RelayerIncentivize.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/deprecated/RelayerHub.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/deprecated/TendermintLightClient.sol
+Warning: AST source not found for /workspaces/reth-bsc/poc-attack/node-deploy/genesis/contracts/deprecated/TokenManager.sol
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ test/utils/RLPEncode.sol:54:27
+   │
+54 │         return encodeUint(uint256(self));
+   │                           ━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ test/utils/RLPEncode.sol:170:28
+    │
+170 │             rs[0] = bytes1(uint8(length + offset));
+    │                            ━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ test/utils/RLPEncode.sol:174:24
+    │
+174 │         rs[0] = bytes1(uint8(bl.length + offset + 55));
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ test/utils/Deployer.sol:185:53
+    │
+185 │             moniker: string.concat("T", vm.toString(uint24(uint160(operatorAddress)))),
+    │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint24' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ test/StakeHub.t.sol:68:53
+   │
+68 │             moniker: string.concat("T", vm.toString(uint24(uint160(operatorAddress)))),
+   │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint24' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ test/StakeHub.t.sol:472:35
+    │
+472 │             votingPower = (2000 + uint64(i) * 2 + 1) * 1e8;
+    │                                   ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+Generate genesis of dev environment successfully
+[surgery v9] mode='-plato' ft=1787773772 (wall+7200) block8group=1M
+send createValidator. Tx hash: 0x9201d487f31ef5acb7746a5c6fd8c15a88ed3745993940f455b1acd6a524880c
+send createValidator. Tx hash: 0x09c8b52ecf50500cb6b4704375aaefae1d8e50e113b6a523da45c7096b062bc2
+send createValidator. Tx hash: 0x7e746eead1f66c76b82e9a2080a5377f2e6c81711d941b351fb04444ad9f9106

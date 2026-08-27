@@ -1,0 +1,107 @@
+=== [1] Time-fork di TIGA titik: template vs node0 vs node1 ===
+--- poc-attack/node-deploy/genesis/genesis.json
+"0x5e9da7ce"
+{"shanghaiTime":1787771340,"keplerTime":1787771340,"feynmanTime":1787771340,"feynmanFixTime":1787771340,"cancunTime":1787771340,"haberTime":1787771340,"haberFixTime":1787771340,"bohrTime":1787771340,"pascalTime":1787771340,"pragueTime":1787771340,"lorentzTime":1787771340}
+--- poc-attack/node-deploy/.local/node0/genesis.json
+"0x5e9da7ce"
+{"shanghaiTime":1787771340,"keplerTime":1787771340,"feynmanTime":1787771340,"feynmanFixTime":1787771340,"cancunTime":1787771340,"haberTime":1787771340,"haberFixTime":1787771340,"bohrTime":1787771340,"pascalTime":1787771340,"pragueTime":1787771340,"lorentzTime":1787771340}
+--- poc-attack/node-deploy/.local/node1/genesis.json
+"0x5e9da7ce"
+{"shanghaiTime":1787771340,"keplerTime":1787771340,"feynmanTime":1787771340,"feynmanFixTime":1787771340,"cancunTime":1787771340,"haberTime":1787771340,"haberFixTime":1787771340,"bohrTime":1787771340,"pascalTime":1787771340,"pragueTime":1787771340,"lorentzTime":1787771340}
+
+=== [2] apakah blok 1 sudah post-merge? (genesis-config aktif vs aktivasi mid-run) ===
+0x1     0x6a8f1dba  withdrawals=null
+0x2     0x6a8f1dc4  withdrawals=null
+latest  0x6a8f1ec4  withdrawals=array
+
+=== [3] hardforkTime.txt (sumber ft era v1) ===
+passedHardforkTime 1787764173
+
+=== [4] ALUR bsc_cluster.sh: urutan regen/patch/init/start ===
+18:function patch_genesis_for_reth() {
+50:function reset_genesis() {
+56:    cp genesis-template.json genesis-template.json.bk
+73:function prepare_config() {
+128:    cp genesis-dev.json genesis.json
+131:function initNetwork() {
+168:    ${workspace}/bin/geth init-network --init.dir ${workspace}/.local --init.size=${size} --config ${workspace}/config.toml ${init_extra_args} ${workspace}/genesis/genesis.json
+175:            ${workspace}/bin/geth --datadir ${workspace}/.local/node${i} init --state.scheme ${stateScheme} --db.engine ${dbEngine} ${workspace}/genesis/genesis.json  > "${initLog}" 2>&1
+177:            ${workspace}/bin/geth --datadir ${workspace}/.local/node${i} init --state.scheme path --db.engine pebble ${workspace}/genesis/genesis.json  > "${initLog}" 2>&1
+184:            ${workspace}/bin/geth --datadir ${workspace}/.local/sentry${i} init --state.scheme path --db.engine pebble ${workspace}/genesis/genesis.json  > "${initLog}" 2>&1
+192:        ${workspace}/bin/geth --datadir ${workspace}/.local/fullnode0 init --state.scheme path --db.engine pebble ${workspace}/genesis/genesis.json  > "${initLog}" 2>&1
+209:    # ${workspace}/.local/node${i}/geth${i} dumpgenesis --datadir ${workspace}/.local/node${i} | jq . > ${workspace}/.local/node${i}/genesis.json
+210:    nohup ${geth_bin} --config ${datadir}/config.toml \
+211:        --datadir ${datadir} \
+235:function native_start() {
+297:    reset_genesis
+298:    prepare_config
+299:    patch_genesis_for_reth
+300:    initNetwork
+301:    native_start
+307:start)
+308:    native_start $ValidatorIdx
+310:restart)
+312:    native_start $ValidatorIdx
+315:    echo "Usage: bsc_cluster.sh | reset | stop [vidx]| start [vidx]| restart [vidx]"
+
+=== [5] subcommand yang didukung (usage) ===
+Usage: bsc_cluster.sh | reset | stop [vidx]| start [vidx]| restart [vidx]
+
+=== [6] baris peluncuran geth di script ===
+23:# stop geth client
+26:    ps -ef  | grep geth$ValIdx | grep config |awk '{print $2}' | xargs -r kill
+46:        cd ${workspace}/bsc && git pull && make geth && mv -f ${workspace}/bsc/build/bin/geth ${workspace}/bin/
+134:        mkdir ${workspace}/.local/node${i}/geth
+135:        cp ${workspace}/keys/validator-nodekey${i} ${workspace}/.local/node${i}/geth/nodekey
+138:            mkdir ${workspace}/.local/sentry${i}/geth
+139:            cp ${workspace}/keys/sentry-nodekey${i} ${workspace}/.local/sentry${i}/geth/nodekey
+143:        mkdir ${workspace}/.local/fullnode0/geth
+144:        cp ${workspace}/keys/fullnode-nodekey0 ${workspace}/.local/fullnode0/geth/nodekey
+168:    ${workspace}/bin/geth init-network --init.dir ${workspace}/.local --init.size=${size} --config ${workspace}/config.toml ${init_extra_args} ${workspace}/genesis/genesis.json
+175:            ${workspace}/bin/geth --datadir ${workspace}/.local/node${i} init --state.scheme ${stateScheme} --db.engine ${dbEngine} ${workspace}/genesis/genesis.json  > "${initLog}" 2>&1
+177:            ${workspace}/bin/geth --datadir ${workspace}/.local/node${i} init --state.scheme path --db.engine pebble ${workspace}/genesis/genesis.json  > "${initLog}" 2>&1
+184:            ${workspace}/bin/geth --datadir ${workspace}/.local/sentry${i} init --state.scheme path --db.engine pebble ${workspace}/genesis/genesis.json  > "${initLog}" 2>&1
+192:        ${workspace}/bin/geth --datadir ${workspace}/.local/fullnode0 init --state.scheme path --db.engine pebble ${workspace}/genesis/genesis.json  > "${initLog}" 2>&1
+201:    local geth_bin=$4
+209:    # ${workspace}/.local/node${i}/geth${i} dumpgenesis --datadir ${workspace}/.local/node${i} | jq . > ${workspace}/.local/node${i}/genesis.json
+210:    nohup ${geth_bin} --config ${datadir}/config.toml \
+212:        --nodekey ${datadir}/geth/nodekey \
+251:        cp ${workspace}/bin/geth ${datadir}/geth${i}
+254:        start_node "node" $i $datadir "${datadir}/geth${i}" "${cons_addr}" \
+262:            cp ${workspace}/bin/geth ${datadir}/geth${i}
+265:            start_node "sentry" $i $datadir "${datadir}/geth${i}" "" \
+272:        cp ${workspace}/bin/geth ${datadir}/geth0
+274:        start_node "full" 0 $datadir "${datadir}/geth0" "" \
+
+=== [7] config.toml node0: kunci penting ===
+SyncMode = "full"
+DataDir = ""
+HTTPHost = "127.0.0.1"
+HTTPPort = 8545
+
+=== [8] tail deploy-reset.log (run terakhir) ===
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ contracts/BSCGovernor.sol:46:60
+   │
+46 │     uint64 private constant INIT_MIN_PERIOD_AFTER_QUORUM = uint64(1 minutes / BLOCK_INTERVAL);
+   │                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+Generate genesis of dev environment successfully
+[surgery v6] mode='-plato' ft=1787771340 (wall+7200)
+send createValidator. Tx hash: 0x647031ecf1a1704dc54d95da2c597fde6c55199ac3103be1c8618f6574fbb7f6
+send createValidator. Tx hash: 0x09c8b52ecf50500cb6b4704375aaefae1d8e50e113b6a523da45c7096b062bc2
+send createValidator. Tx hash: 0x7e746eead1f66c76b82e9a2080a5377f2e6c81711d941b351fb04444ad9f9106

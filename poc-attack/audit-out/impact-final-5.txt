@@ -1,0 +1,127 @@
+=== [H1] siapa memanggil jalur refresh (:237-306)? ===
+/// Refresh the vote attestation in an already-finalized header with the latest votes
+/// from the pool, then re-seal (re-sign) the header.
+///
+/// In Go BSC, vote attestation is assembled inside `Seal()` AFTER the full sealing delay,
+/// giving maximum time for votes to propagate across the network. In reth-bsc, the block
+/// is built (including vote attestation) at the start of the payload job, so for empty
+/// blocks this happens almost immediately—before votes have had time to arrive.
+///
+/// This function fixes that by re-assembling the vote attestation with the latest votes
+/// from the pool right before the payload is submitted, matching Go BSC's behavior.
+pub fn refresh_vote_attestation_and_seal<ChainSpec>(
+    parlia: Arc<Parlia<ChainSpec>>,
+    parent_snap: &Snapshot,
+    parent_header: &Header,
+    header: &mut Header,
+    snapshot_provider: &Arc<dyn SnapshotProvider + Send + Sync>,
+) -> Result<(), SignerError>
+where
+    ChainSpec: EthChainSpec + crate::hardforks::BscHardforks + 'static,
+{
+    if !parlia.spec.is_luban_active_at_block(header.number) {
+        // Pre-Luban: no vote attestation support
+        return Ok(());
+    }
+
+    let extra_len = header.extra_data.len();
+    if extra_len < EXTRA_VANITY_LEN + EXTRA_SEAL_LEN {
+        return Ok(());
+    }
+
+    // Calculate where the vote attestation starts in extra_data.
+    // Structure (post-Luban):
+    //   Vanity (32) + [ValidatorNum (1) + Validators (N*68) + TurnLength (1, if Bohr)] + [Attestation (RLP)] + Seal (65)
+    // On non-epoch blocks, there are no validator/turnLength fields.
+    let epoch_length = parent_snap.epoch_num;
+    let attestation_start = if header.number.is_multiple_of(epoch_length) {
+        let count = header.extra_data[EXTRA_VANITY_LEN] as usize;
+        let mut start =
+            EXTRA_VANITY_LEN + VALIDATOR_NUMBER_SIZE + count * VALIDATOR_BYTES_LEN_AFTER_LUBAN;
+        if parlia.spec.is_bohr_active_at_timestamp(header.number, header.timestamp) {
+            start += TURN_LENGTH_SIZE;
+        }
+        start
+    } else {
+        EXTRA_VANITY_LEN
+    };
+
+    // Safety: attestation_start must not exceed extra_data length
+    if attestation_start > extra_len {
+        tracing::warn!(
+            target: "bsc::miner",
+            block_number = header.number,
+            attestation_start,
+            extra_len,
+            "Unexpected extra_data layout, skipping vote refresh"
+        );
+        return Ok(());
+    }
+
+    // Save the original extra_data so we can restore it if re-assembly fails.
+    // This prevents silently producing a block with fewer votes than the original.
+    let original_extra = header.extra_data.clone();
+
+    // Strip old attestation + seal, keeping vanity + validators + turn_length
+    let base_extra = header.extra_data[..attestation_start].to_vec();
+    header.extra_data = Bytes::from(base_extra);
+
+    // Re-assemble vote attestation with fresh votes from pool
+    if let Err(e) =
+        parlia.assemble_vote_attestation(parent_snap, parent_header, header, snapshot_provider)
+    {
+        tracing::warn!(
+            target: "bsc::miner",
+            error = %e,
+
+=== [H2] header fn assemble_vote_attestation + pemanggil :210 (konteksnya) ===
+745-        SYSTEM_TXS_GAS_HARD_LIMIT
+746-    }
+747-
+748:    pub fn assemble_vote_attestation(
+    // 	"geth",
+    // 	runtime.Version(),
+    // 	runtime.GOOS,
+    // })
+
+    {
+        // prepare validators
+        // Use epoch_num from parent snapshot for epoch boundary check
+        let epoch_length = parent_snap.epoch_num;
+        if (new_header.number).is_multiple_of(epoch_length) {
+            let validators = resolve_epoch_validators(parent_snap, parent_header)?;
+            parlia.prepare_validators(parent_snap, Some(validators), new_header);
+        }
+    }
+
+    parlia
+        .prepare_turn_length(parent_snap, new_header)
+        .map_err(|e| SignerError::SigningFailed(format!("Failed to prepare turn length: {}", e)))?;
+
+    if let Err(e) =
+        parlia.assemble_vote_attestation(parent_snap, parent_header.header(), new_header, snapshot_provider)
+    {
+        tracing::warn!(
+            target: "bsc::miner",
+            error = %e,
+            "Failed to assemble vote attestation, continuing without it"
+        );
+    }
+
+    {
+        // seal header
+        let mut extra_data = new_header.extra_data.to_vec();
+        extra_data.extend_from_slice(&[0u8; EXTRA_SEAL_LEN]);
+        new_header.extra_data = Bytes::from(extra_data);
+
+        let seal_data = seal_header_with_global_signer(new_header, parlia.spec.chain().id())?;
+        let mut extra_data = new_header.extra_data.to_vec();
+        let start = extra_data.len() - EXTRA_SEAL_LEN;
+        extra_data[start..].copy_from_slice(&seal_data);
+        new_header.extra_data = Bytes::from(extra_data);
+
+        debug_header(new_header, parlia.spec.chain().id(), "finalize_new_header");
+    }
+
+    Ok(())
+}

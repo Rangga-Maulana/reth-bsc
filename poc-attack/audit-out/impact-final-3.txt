@@ -1,0 +1,266 @@
+=== [F1] untuk apa parlia/consensus.rs memakai fetch_vote_by_block_hash_and_source_number? ===
+1-use lazy_static::lazy_static;
+2-use std::sync::Arc;
+3-use std::sync::RwLock;
+4-use std::time::SystemTime;
+5-
+6-use super::{
+7-    constants::{
+8-        EXTRA_SEAL_LEN, EXTRA_VANITY_LEN, TURN_LENGTH_SIZE, VALIDATOR_BYTES_LEN_AFTER_LUBAN,
+9-        VALIDATOR_BYTES_LEN_BEFORE_LUBAN, VALIDATOR_NUMBER_SIZE,
+10-    },
+11-    hash_with_chain_id,
+12-    provider::ValidatorsInfo,
+13-    util::set_millisecond_part_of_timestamp,
+14-    ParliaConsensusError, Snapshot, VoteAddress, VoteAttestation, BACKOFF_TIME_OF_INITIAL,
+15-    BACKOFF_TIME_OF_WIGGLE, DEFAULT_TURN_LENGTH, LORENTZ_BACKOFF_TIME_OF_INITIAL,
+16-};
+17-use crate::consensus::parlia::constants::K_ANCESTOR_GENERATION_DEPTH;
+18-use crate::consensus::parlia::go_rng::{RngSource, Shuffle};
+19-use crate::consensus::parlia::provider::SnapshotProvider;
+20-use crate::consensus::parlia::util::{calculate_millisecond_timestamp, is_breathe_block};
+21:use crate::consensus::parlia::vote_pool::fetch_vote_by_block_hash_and_source_number;
+22-use crate::consensus::parlia::VoteData;
+23-use crate::consensus::parlia::VoteSignature;
+24-use crate::consensus::parlia::SYSTEM_TXS_GAS_HARD_LIMIT;
+25-use crate::consensus::parlia::SYSTEM_TXS_GAS_SOFT_LIMIT;
+26-use crate::hardforks::BscHardforks;
+27-use crate::node::evm::pre_execution::TURN_LENGTH_CACHE;
+28-use alloy_consensus::{BlockHeader, Header};
+29-use alloy_primitives::{Address, B256};
+30-use alloy_rlp::Decodable;
+31-use reth_chainspec::EthChainSpec;
+32-use schnellru::ByLength;
+33-use schnellru::LruMap;
+34-use secp256k1::{
+35-    ecdsa::{RecoverableSignature, RecoveryId},
+36-    Message, SECP256K1,
+37-};
+38-use tracing::{debug, trace, warn};
+39-
+40-const RECOVERED_PROPOSER_CACHE_NUM: usize = 4096;
+41-const ADDRESS_LENGTH: usize = 20; // Ethereum address length in bytes
+42-
+43-/// Applies left-over reservation and mining-time cap to raw delay.
+44-#[inline]
+45-fn apply_mining_delay_with_leftover(
+46-    mut delay_ms: u64,
+47-    period_ms: u64,
+48-    last_block_in_turn: bool,
+49-    first_block_in_turn: bool,
+50-    left_over_ms: u64,
+51-) -> u64 {
+52-    if left_over_ms >= period_ms {
+53-        warn!("Delay invalid argument: left_over_ms={}, period_ms={}", left_over_ms, period_ms);
+54-    } else if left_over_ms >= delay_ms {
+55-        delay_ms = 0;
+56-    } else {
+57-        delay_ms -= left_over_ms;
+58-    }
+59-
+60-    // Unlike go-bsc (which uses `period / 2`), reth-bsc uses `period / 5` for the
+61-    // last-block-in-turn cap because trie root computation is significantly slower
+62-    // and needs more reserved time to avoid spilling into the next validator's slot.
+63-    let mut time_for_mining_ms = period_ms / 5;
+64-    if !last_block_in_turn {
+65-        time_for_mining_ms = period_ms;
+66-    }
+67-    if delay_ms > time_for_mining_ms {
+68-        delay_ms = time_for_mining_ms;
+69-    }
+70-
+71-    // For the first block in a turn, a minimum 50ms delay is enforced so the block
+72-    // is not empty — validator switches require re-execution and root recomputation,
+73-    // leaving very little time for transaction inclusion.
+74-    if delay_ms == 0 && first_block_in_turn {
+75-        delay_ms = 50;
+76-    }
+77-
+78-    delay_ms
+79-}
+80-
+81-lazy_static! {
+--
+770-                Some(genesis) => {
+771-                    justified_number = genesis.number;
+772-                    justified_hash = genesis.hash_slow();
+773-                }
+774-                None => {
+775-                    return Err(ParliaConsensusError::HeaderNotFound { block_hash: B256::ZERO });
+776-                }
+777-            }
+778-        }
+779-        let mut times = 1;
+780-        if self
+781-            .spec
+782-            .is_fermi_active_at_timestamp(current_header.number(), current_header.timestamp())
+783-        {
+784-            times = K_ANCESTOR_GENERATION_DEPTH;
+785-        }
+786-        let mut votes = Vec::new();
+787-        let mut target_header = parent_header.clone();
+788-        let mut target_header_parent_snap = None;
+789-        for _ in 0..times {
+790-            let parent_hash = target_header.parent_hash();
+791-            let target_hash = target_header.hash_slow();
+792-            let snap = snapshot_provider.snapshot_by_hash(&parent_hash).ok_or(
+793-                ParliaConsensusError::SnapshotNotFound { block_hash: parent_hash },
+794-            )?;
+795:            votes = fetch_vote_by_block_hash_and_source_number(target_hash, justified_number);
+796-            let quorum = usize::div_ceil(snap.validators.len() * 2, 3);
+797-            if votes.len() >= quorum {
+798-                target_header_parent_snap = Some(snap);
+799-                break;
+800-            }
+801-
+802-            tracing::debug!(target: "parlia::consensus", "vote count is less than 2/3 of validators, skip assemble vote attestation, number={}, parent={:?}, vote count={}, validators count={}", 
+803-                target_header.number(), target_hash, votes.len(), snap.validators.len());
+804-            let block_hash = parent_hash;
+805-            if let Some(header) =
+806-                crate::shared::get_canonical_header_by_hash_from_provider(&block_hash)
+807-            {
+808-                target_header = header;
+809-            } else {
+810-                return Err(ParliaConsensusError::HeaderNotFound { block_hash });
+811-            }
+812-            if target_header.number() <= justified_number {
+813-                break;
+814-            }
+815-        }
+816-        let target_header_parent_snap = match target_header_parent_snap {
+817-            Some(snap) => snap,
+818-            None => {
+819-                tracing::warn!(
+820-                    target: "parlia::consensus",
+821-                    "cannot collect enough votes, current_block={}, target_header_number={}, justified_number={}",
+822-                    current_header.number(),
+823-                    target_header.number(),
+824-                    justified_number
+825-                );
+826-                return Ok(());
+827-            }
+828-        };
+829-
+830-        let mut attestation = VoteAttestation::new_with_vote_data(VoteData {
+831-            source_number: justified_number,
+832-            source_hash: justified_hash,
+833-            target_number: target_header.number(),
+834-            target_hash: target_header.hash_slow(),
+835-        });
+836-        // Check vote data from votes
+837-        for vote in votes.iter() {
+838-            if vote.data.hash() != attestation.data.hash() {
+839-                tracing::debug!(target: "parlia::consensus", "vote data hash mismatch, expected={:?}, got={:?}", attestation.data, vote);
+840-                return Err(ParliaConsensusError::FetchVoteError { address: vote.vote_address });
+841-            }
+842-        }
+843-
+844-        // Prepare aggregated vote signature and vote bitset
+845-        let mut unique_by_addr: std::collections::HashMap<VoteAddress, VoteSignature> =
+846-            std::collections::HashMap::new();
+847-        for vote in votes.iter() {
+
+=== [F2] konteks drain() production di consensus.rs:527 ===
+
+    #[test]
+    fn gas_limit_validation_enforces_minimum_limit() {
+        let chain_spec = test_chain_spec_with_lorentz(ForkCondition::Timestamp(0));
+        let parent = Header {
+            number: LONDON_ACTIVE_BLOCK,
+            timestamp: 1,
+            gas_limit: 30_000_000,
+            ..Default::default()
+        };
+        let invalid = Header {
+            number: LONDON_ACTIVE_BLOCK + 1,
+            timestamp: 2,
+            gas_limit: MINIMUM_GAS_LIMIT - 1,
+            gas_used: 0,
+            ..Default::default()
+        };
+        assert!(validate_bsc_gas_limit_against_parent(&invalid, &parent, &chain_spec).is_err());
+    }
+
+    #[test]
+    fn finalized_uses_vote_pool_quorum_for_head_child() {
+        vote_pool::drain();
+
+        let chain_spec = Arc::new(BscChainSpec::from(
+            ChainSpecBuilder::mainnet()
+                .with_fork(BscHardfork::Plato, ForkCondition::Block(0))
+                .build(),
+        ));
+
+        let (tx, _rx) =
+            mpsc::unbounded_channel::<BeaconEngineMessage<BscPayloadTypes>>();
+        let engine = BscForkChoiceEngine::new(
+            TestProvider,
+            ConsensusEngineHandle::new(tx),
+            chain_spec,
+        );
+
+        let parent = Header { number: 9, timestamp: 1, ..Default::default() };
+        let parent_hash = parent.hash_slow();
+
+
+=== [F3] konteks fetch di consensus.rs:1410 (situs quorum ketiga) ===
+            }
+        }
+    }
+
+    /// Gets the finalized number and hash from the header's snapshot.
+    fn get_finalized_number_and_hash(&self, header: &Header) -> Option<(u64, B256)> {
+        if !self.chain_spec.is_plato_active_at_block(header.number) {
+            return None;
+        }
+
+        let sp = shared::get_snapshot_provider()?;
+
+        match sp.snapshot_by_hash(&header.hash_slow()) {
+            Some(snap) => {
+                let current_justified_number = snap.vote_data.target_number;
+                let current_justified_hash = snap.vote_data.target_hash;
+
+                if header.number > 0 && header.number - 1 == current_justified_number {
+                    // Use parent snapshot for quorum calculation to avoid
+                    // incorrect thresholds during epoch validator-set transitions.
+                    if let Some(parent_snap) = sp.snapshot_by_hash(&header.parent_hash) {
+                        if !parent_snap.validators.is_empty() {
+                            let quorum =
+                                usize::div_ceil(parent_snap.validators.len() * 2, 3);
+                            let eligible_votes =
+                                vote_pool::fetch_vote_by_block_hash(header.hash_slow())
+                                    .into_iter()
+                                    .filter(|vote| {
+                                        vote.data.source_number == current_justified_number
+                                            && vote.data.target_number == header.number
+                                    })
+                                    .count();
+                            if eligible_votes >= quorum {
+                                return Some((current_justified_number, current_justified_hash));
+                            }
+                        }
+                    } else {
+                        tracing::error!(
+                            target: "bsc::forkchoice",
+                            parent_hash = ?header.parent_hash,
+                            block_number = header.number,
+                            "Failed to get parent snapshot for finality check"
+                        );
+                    }
+                }
+
+                Some((snap.vote_data.source_number, snap.vote_data.source_hash))
+            }
+            None => {
+                tracing::warn!(
+                    target: "bsc::forkchoice",
+                    header_hash = ?header.hash_slow(),
+                    "Missing snapshot for header when get finalized number and hash"
+                );
+                None
+            }
+
+=== [F4] apakah agregasi attestation utk sealing ada? ===
+src/consensus/parlia/vote.rs:74:    pub fn new_with_vote_data(data: VoteData) -> Self {
+src/consensus/parlia/consensus.rs:844:        // Prepare aggregated vote signature and vote bitset

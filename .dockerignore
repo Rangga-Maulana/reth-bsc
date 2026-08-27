@@ -1,0 +1,7 @@
+
+# --- poc.sh: keep build context small ---
+poc-attack
+target
+.git
+dist
+diag

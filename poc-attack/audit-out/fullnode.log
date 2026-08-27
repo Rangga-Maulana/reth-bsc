@@ -1,0 +1,27 @@
+mkdir: created directory '/workspaces/reth-bsc/poc-attack/node-deploy/.local/fullnode'
+mkdir: created directory '/workspaces/reth-bsc/poc-attack/node-deploy/.local/fullnode/node0/'
+===== reset ====
+/workspaces/reth-bsc/poc-attack/node-deploy/.local/fullnode/node0/pid not exist
+INFO [08-26|19:30:04.168] Maximum peer count                       ETH=50 total=50
+INFO [08-26|19:30:04.173] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [08-26|19:30:04.177] Sanitizing Go's GC trigger               percent=25
+INFO [08-26|19:30:04.177] Use CLI state scheme                     CLI=path
+INFO [08-26|19:30:04.179] Set global gas cap                       cap=50,000,000
+INFO [08-26|19:30:04.179] Initializing the KZG library             backend=gokzg
+INFO [08-26|19:30:06.611] Defaulting to pebble as the backing database
+INFO [08-26|19:30:06.611] Allocated cache and file handles         database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/fullnode/node0/geth/chaindata cache=1.60GiB handles=262,144
+INFO [08-26|19:30:06.611] Allocated memory table size              database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/fullnode/node0/geth/chaindata "memory table"=136.50MiB
+INFO [08-26|19:30:06.661] Opened ancient database                  database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/fullnode/node0/geth/chaindata/ancient/chain readonly=false tail=0 frozen=0
+INFO [08-26|19:30:06.661] Opened Era store                         datadir=/workspaces/reth-bsc/poc-attack/node-deploy/.local/fullnode/node0/geth/chaindata/ancient/chain/era
+INFO [08-26|19:30:06.661] State scheme set by user                 scheme=path
+INFO [08-26|19:30:06.661] Load database journal from disk
+INFO [08-26|19:30:06.693] Opened ancient database                  database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/fullnode/node0/geth/chaindata/ancient/state readonly=false tail=0 frozen=0
+INFO [08-26|19:30:06.693] State snapshot generator is not found
+INFO [08-26|19:30:06.693] Starting snapshot generation             root=56e81f..63b421 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="4.438µs"
+INFO [08-26|19:30:06.694] Initialized path database                triecache=16.00MiB statecache=16.00MiB buffer=64.00MiB state-history="last 600000 blocks" journal-dir=/workspaces/reth-bsc/poc-attack/node-deploy/.local/fullnode/node0/geth/triedb
+INFO [08-26|19:30:06.694] Writing custom genesis block
+INFO [08-26|19:30:06.694] Resuming snapshot generation             root=56e81f..63b421 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="987.925µs"
+INFO [08-26|19:30:06.695] Generated snapshot                       accounts=0 slots=0 storage=0.00B dangling=0 elapsed=1.140ms
+INFO [08-26|19:30:06.714] genesis block hash                       hash=ece462..cdfdee
+INFO [08-26|19:30:06.714] Successfully wrote genesis state         hash=0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+===== end ====

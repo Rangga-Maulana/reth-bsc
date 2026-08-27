@@ -1,0 +1,67 @@
+[surgery v2] all Time=0, platoTime=0
+INFO [08-26|15:32:06.722] Maximum peer count                       ETH=50 total=50
+INFO [08-26|15:32:06.726] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [08-26|15:32:06.731] Sanitizing Go's GC trigger               percent=25
+INFO [08-26|15:32:06.745] Set global gas cap                       cap=50,000,000
+INFO [08-26|15:32:06.746] Initializing the KZG library             backend=gokzg
+INFO [08-26|15:32:09.193] Defaulting to pebble as the backing database
+INFO [08-26|15:32:09.193] Allocated cache and file handles         database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata cache=1.60GiB handles=262,144
+INFO [08-26|15:32:09.193] Allocated memory table size              database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata "memory table"=136.50MiB
+INFO [08-26|15:32:09.239] Opened ancient database                  database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/chain readonly=false tail=0 frozen=0
+INFO [08-26|15:32:09.239] Opened Era store                         datadir=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/chain/era
+INFO [08-26|15:32:09.239] State scheme set to default              scheme=path
+INFO [08-26|15:32:09.239] Load database journal from disk
+INFO [08-26|15:32:09.270] Opened ancient database                  database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/chaindata/ancient/state readonly=false tail=0 frozen=0
+INFO [08-26|15:32:09.270] State snapshot generator is not found
+INFO [08-26|15:32:09.270] Starting snapshot generation             root=56e81f..63b421 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="6.322µs"
+INFO [08-26|15:32:09.270] Initialized path database                triecache=16.00MiB statecache=16.00MiB buffer=64.00MiB state-history="last 600000 blocks" journal-dir=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/triedb
+INFO [08-26|15:32:09.270] Writing custom genesis block
+INFO [08-26|15:32:09.270] Resuming snapshot generation             root=56e81f..63b421 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="239.564µs"
+INFO [08-26|15:32:09.270] Generated snapshot                       accounts=0 slots=0 storage=0.00B dangling=0 elapsed="358.436µs"
+INFO [08-26|15:32:09.292] genesis block hash                       hash=ece462..cdfdee
+INFO [08-26|15:32:09.292] Successfully wrote genesis state         hash=0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+INFO [08-26|15:32:09.416] Maximum peer count                       ETH=50 total=50
+INFO [08-26|15:32:09.418] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [08-26|15:32:09.421] Sanitizing Go's GC trigger               percent=25
+INFO [08-26|15:32:09.422] Set global gas cap                       cap=50,000,000
+INFO [08-26|15:32:09.423] Initializing the KZG library             backend=gokzg
+INFO [08-26|15:32:11.818] Defaulting to pebble as the backing database
+INFO [08-26|15:32:11.818] Allocated cache and file handles         database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth/chaindata cache=1.60GiB handles=262,144
+INFO [08-26|15:32:11.818] Allocated memory table size              database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth/chaindata "memory table"=136.50MiB
+INFO [08-26|15:32:11.914] Opened ancient database                  database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth/chaindata/ancient/chain readonly=false tail=0 frozen=0
+INFO [08-26|15:32:11.914] Opened Era store                         datadir=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth/chaindata/ancient/chain/era
+INFO [08-26|15:32:11.914] State scheme set to default              scheme=path
+INFO [08-26|15:32:11.914] Load database journal from disk
+INFO [08-26|15:32:11.950] Opened ancient database                  database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth/chaindata/ancient/state readonly=false tail=0 frozen=0
+INFO [08-26|15:32:11.950] State snapshot generator is not found
+INFO [08-26|15:32:11.950] Starting snapshot generation             root=56e81f..63b421 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="4.368µs"
+INFO [08-26|15:32:11.950] Initialized path database                triecache=16.00MiB statecache=16.00MiB buffer=64.00MiB state-history="last 600000 blocks" journal-dir=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth/triedb
+INFO [08-26|15:32:11.950] Writing custom genesis block
+INFO [08-26|15:32:11.950] Resuming snapshot generation             root=56e81f..63b421 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="266.588µs"
+INFO [08-26|15:32:11.951] Generated snapshot                       accounts=0 slots=0 storage=0.00B dangling=0 elapsed="743.736µs"
+INFO [08-26|15:32:11.972] genesis block hash                       hash=ece462..cdfdee
+INFO [08-26|15:32:11.972] Successfully wrote genesis state         hash=0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+INFO [08-26|15:32:12.099] Maximum peer count                       ETH=50 total=50
+INFO [08-26|15:32:12.101] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [08-26|15:32:12.104] Sanitizing Go's GC trigger               percent=25
+INFO [08-26|15:32:12.108] Set global gas cap                       cap=50,000,000
+INFO [08-26|15:32:12.108] Initializing the KZG library             backend=gokzg
+INFO [08-26|15:32:14.506] Defaulting to pebble as the backing database
+INFO [08-26|15:32:14.506] Allocated cache and file handles         database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth/chaindata cache=1.60GiB handles=262,144
+INFO [08-26|15:32:14.506] Allocated memory table size              database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth/chaindata "memory table"=136.50MiB
+INFO [08-26|15:32:14.554] Opened ancient database                  database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth/chaindata/ancient/chain readonly=false tail=0 frozen=0
+INFO [08-26|15:32:14.554] Opened Era store                         datadir=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth/chaindata/ancient/chain/era
+INFO [08-26|15:32:14.555] State scheme set to default              scheme=path
+INFO [08-26|15:32:14.555] Load database journal from disk
+INFO [08-26|15:32:14.583] Opened ancient database                  database=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth/chaindata/ancient/state readonly=false tail=0 frozen=0
+INFO [08-26|15:32:14.583] State snapshot generator is not found
+INFO [08-26|15:32:14.583] Starting snapshot generation             root=56e81f..63b421 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="6.602µs"
+INFO [08-26|15:32:14.583] Initialized path database                triecache=16.00MiB statecache=16.00MiB buffer=64.00MiB state-history="last 600000 blocks" journal-dir=/workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth/triedb
+INFO [08-26|15:32:14.583] Writing custom genesis block
+INFO [08-26|15:32:14.583] Resuming snapshot generation             root=56e81f..63b421 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="303.426µs"
+INFO [08-26|15:32:14.583] Generated snapshot                       accounts=0 slots=0 storage=0.00B dangling=0 elapsed="424.873µs"
+INFO [08-26|15:32:14.605] genesis block hash                       hash=ece462..cdfdee
+INFO [08-26|15:32:14.605] Successfully wrote genesis state         hash=0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee
+invalid command: "bin"
+invalid command: "bin"
+invalid command: "bin"

@@ -1,0 +1,32 @@
+=== [G1] nama fungsi jalur assembly (konteks sebelum 'let mut votes') ===
+778-        }
+779-        let mut times = 1;
+780-        if self
+781-            .spec
+782-            .is_fermi_active_at_timestamp(current_header.number(), current_header.timestamp())
+783-        {
+784-            times = K_ANCESTOR_GENERATION_DEPTH;
+785-        }
+786:        let mut votes = Vec::new();
+
+=== [G2] pemanggil assembly (miner/sealing vs import) ===
+src/node/miner/util.rs:74:///   verbatim by `finalize_new_header` to avoid seconds/ms drift at sealing time.
+src/node/miner/util.rs:84:    // Cache the planned millisecond timestamp so finalize_new_header can reuse it verbatim.
+src/node/miner/util.rs:159:/// finalize a new header and seal it.
+src/node/miner/util.rs:163:pub fn finalize_new_header<ChainSpec>(
+src/node/miner/util.rs:210:        parlia.assemble_vote_attestation(parent_snap, parent_header.header(), new_header, snapshot_provider)
+src/node/miner/util.rs:215:            "Failed to assemble vote attestation, continuing without it"
+src/node/miner/util.rs:231:        debug_header(new_header, parlia.spec.chain().id(), "finalize_new_header");
+src/node/miner/util.rs:237:/// Refresh the vote attestation in an already-finalized header with the latest votes
+src/node/miner/util.rs:304:    // Re-assemble vote attestation with fresh votes from pool
+src/node/miner/util.rs:306:        parlia.assemble_vote_attestation(parent_snap, parent_header, header, snapshot_provider)
+src/node/miner/util.rs:541:    // Use block number < 3 so assemble_vote_attestation returns Ok(()) immediately
+src/node/miner/util.rs:792:        // When assemble_vote_attestation fails (e.g., missing header provider for
+src/node/miner/util.rs:807:        // Block 3: assemble_vote_attestation will fail (no global header provider)
+src/node/miner/util.rs:831:    // --- Tests for finalize_new_header millisecond-timestamp invariant ---
+src/node/miner/util.rs:833:    /// Post-Luban, post-Lorentz chainspec so `finalize_new_header` takes the Lorentz branch
+src/node/miner/util.rs:847:    /// Regression for the bsc-qanet stall of 2026-04-20. When `finalize_new_header` ran
+src/node/miner/util.rs:855:    /// Fix: `finalize_new_header` takes the planned ms cached by `prepare_timestamp` and
+src/node/miner/util.rs:859:    fn finalize_new_header_preserves_planned_ms_regardless_of_wall_clock() {
+src/node/miner/util.rs:883:            number: 2, // <3: assemble_vote_attestation short-circuits to Ok(())
+src/node/miner/util.rs:895:        finalize_new_header(

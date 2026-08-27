@@ -1,0 +1,172 @@
+=== [B-final] peta LENGKAP konsumen pool (alias votes:: + vote_pool) ===
+src/node/network/bsc_protocol/registry.rs:69:/// [`crate::consensus::parlia::vote_pool::put_vote`], so this cap should not
+src/node/network/bsc_protocol/registry.rs:76:    let mut votes = crate::consensus::parlia::vote_pool::get_votes();
+src/node/network/votes.rs:113:        votes::put_vote(first);
+src/node/vote_producer.rs:224:            votes::put_vote(envelope.clone());
+src/node/consensus.rs:527:        vote_pool::drain();
+src/node/consensus.rs:604:        vote_pool::put_vote(vote1);
+src/node/consensus.rs:605:        vote_pool::put_vote(vote2);
+src/node/consensus.rs:610:        vote_pool::drain();
+src/node/consensus.rs:617:        vote_pool::drain();
+src/node/consensus.rs:683:        vote_pool::put_vote(vote1);
+src/node/consensus.rs:689:        vote_pool::drain();
+src/node/consensus.rs:694:        vote_pool::drain();
+src/node/consensus.rs:765:        vote_pool::put_vote(vote1);
+src/node/consensus.rs:766:        vote_pool::put_vote(vote2);
+src/node/consensus.rs:772:        vote_pool::drain();
+src/node/consensus.rs:777:        vote_pool::drain();
+src/node/consensus.rs:848:        vote_pool::put_vote(vote1);
+src/node/consensus.rs:849:        vote_pool::put_vote(vote2);
+src/node/consensus.rs:855:        vote_pool::drain();
+src/node/consensus.rs:862:        vote_pool::drain();
+src/node/consensus.rs:923:        vote_pool::put_vote(vote1);
+src/node/consensus.rs:924:        vote_pool::put_vote(vote2);
+src/node/consensus.rs:930:        vote_pool::drain();
+src/node/consensus.rs:937:        vote_pool::drain();
+src/node/consensus.rs:1006:            vote_pool::put_vote(vote);
+src/node/consensus.rs:1018:        vote_pool::put_vote(vote14);
+src/node/consensus.rs:1023:        vote_pool::drain();
+src/node/consensus.rs:1410:                                vote_pool::fetch_vote_by_block_hash(header.hash_slow())
+src/consensus/parlia/consensus.rs:21:use crate::consensus::parlia::vote_pool::fetch_vote_by_block_hash_and_source_number;
+
+=== [D-final] monotonicitas finalized di engine ===
+src/node/consensus.rs-578-                let _ = crate::shared::set_snapshot_provider(p.clone());
+src/node/consensus.rs-579-                p
+src/node/consensus.rs-580-            };
+src/node/consensus.rs-581-        provider.insert(snap);
+src/node/consensus.rs-582-        provider.insert(parent_snap);
+src/node/consensus.rs-583-
+src/node/consensus.rs:584:        let baseline = engine.get_finalized_number_and_hash(&head).unwrap();
+src/node/consensus.rs-585-        assert_eq!(baseline, (7, fallback_hash));
+src/node/consensus.rs-586-
+src/node/consensus.rs-587-        let vote_data = VoteData {
+src/node/consensus.rs-588-            source_number: 9,
+src/node/consensus.rs-589-            source_hash: parent_hash,
+src/node/consensus.rs-590-            target_number: 10,
+src/node/consensus.rs-591-            target_hash: head_hash,
+src/node/consensus.rs-592-        };
+src/node/consensus.rs-593-        let vote1 = VoteEnvelope {
+src/node/consensus.rs-594-            vote_address: VoteAddress::from([1u8; 48]),
+src/node/consensus.rs-595-            signature: VoteSignature::default(),
+src/node/consensus.rs-596-            data: vote_data,
+src/node/consensus.rs-597-        };
+src/node/consensus.rs-598-        let vote2 = VoteEnvelope {
+src/node/consensus.rs-599-            vote_address: VoteAddress::from([2u8; 48]),
+src/node/consensus.rs-600-            signature: VoteSignature::default(),
+src/node/consensus.rs-601-            data: vote_data,
+src/node/consensus.rs-602-        };
+src/node/consensus.rs-603-
+src/node/consensus.rs-604-        vote_pool::put_vote(vote1);
+src/node/consensus.rs-605-        vote_pool::put_vote(vote2);
+src/node/consensus.rs-606-
+src/node/consensus.rs:607:        let finalized = engine.get_finalized_number_and_hash(&head).unwrap();
+src/node/consensus.rs-608-        assert_eq!(finalized, (9, parent_hash));
+src/node/consensus.rs-609-
+src/node/consensus.rs-610-        vote_pool::drain();
+src/node/consensus.rs-611-    }
+src/node/consensus.rs-612-
+src/node/consensus.rs-613-    #[test]
+src/node/consensus.rs-614-    fn finalized_requires_quorum_not_reached_with_one_vote() {
+src/node/consensus.rs-615-        // With 3 validators, quorum is ceil(3 * 2 / 3) = 2
+src/node/consensus.rs-616-        // Only 1 vote should NOT advance finality
+src/node/consensus.rs-617-        vote_pool::drain();
+src/node/consensus.rs-618-
+src/node/consensus.rs-619-        let chain_spec = Arc::new(BscChainSpec::from(
+src/node/consensus.rs-620-            ChainSpecBuilder::mainnet()
+src/node/consensus.rs-621-                .with_fork(BscHardfork::Plato, ForkCondition::Block(0))
+src/node/consensus.rs-622-                .build(),
+src/node/consensus.rs-623-        ));
+src/node/consensus.rs-624-
+src/node/consensus.rs-625-        let (tx, _rx) = mpsc::unbounded_channel::<BeaconEngineMessage<BscPayloadTypes>>();
+src/node/consensus.rs-626-        let engine = BscForkChoiceEngine::new(
+src/node/consensus.rs-627-            TestProvider,
+src/node/consensus.rs-628-            ConsensusEngineHandle::new(tx),
+src/node/consensus.rs-629-            chain_spec,
+--
+src/node/consensus.rs-680-            signature: VoteSignature::default(),
+src/node/consensus.rs-681-            data: vote_data,
+src/node/consensus.rs-682-        };
+src/node/consensus.rs-683-        vote_pool::put_vote(vote1);
+src/node/consensus.rs-684-
+src/node/consensus.rs-685-        // Finality should NOT advance - still returns fallback
+src/node/consensus.rs:686:        let finalized = engine.get_finalized_number_and_hash(&head).unwrap();
+src/node/consensus.rs-687-        assert_eq!(finalized, (7, fallback_hash), "1 vote should not reach quorum of 2");
+src/node/consensus.rs-688-
+src/node/consensus.rs-689-        vote_pool::drain();
+src/node/consensus.rs-690-    }
+src/node/consensus.rs-691-
+src/node/consensus.rs-692-    #[test]
+src/node/consensus.rs-693-    fn finalized_ignores_votes_with_wrong_source_number() {
+src/node/consensus.rs-694-        vote_pool::drain();
+src/node/consensus.rs-695-
+src/node/consensus.rs-696-        let chain_spec = Arc::new(BscChainSpec::from(
+src/node/consensus.rs-697-            ChainSpecBuilder::mainnet()
+src/node/consensus.rs-698-                .with_fork(BscHardfork::Plato, ForkCondition::Block(0))
+src/node/consensus.rs-699-                .build(),
+src/node/consensus.rs-700-        ));
+src/node/consensus.rs-701-
+src/node/consensus.rs-702-        let (tx, _rx) = mpsc::unbounded_channel::<BeaconEngineMessage<BscPayloadTypes>>();
+src/node/consensus.rs-703-        let engine = BscForkChoiceEngine::new(
+src/node/consensus.rs-704-            TestProvider,
+src/node/consensus.rs-705-            ConsensusEngineHandle::new(tx),
+src/node/consensus.rs-706-            chain_spec,
+src/node/consensus.rs-707-        );
+src/node/consensus.rs-708-
+--
+src/node/consensus.rs-763-            data: wrong_vote_data,
+src/node/consensus.rs-764-        };
+src/node/consensus.rs-765-        vote_pool::put_vote(vote1);
+src/node/consensus.rs-766-        vote_pool::put_vote(vote2);
+src/node/consensus.rs-767-
+src/node/consensus.rs-768-        // Finality should NOT advance - votes have wrong source
+src/node/consensus.rs:769:        let finalized = engine.get_finalized_number_and_hash(&head).unwrap();
+src/node/consensus.rs-770-        assert_eq!(finalized, (7, fallback_hash), "votes with wrong source should be ignored");
+src/node/consensus.rs-771-
+src/node/consensus.rs-772-        vote_pool::drain();
+src/node/consensus.rs-773-    }
+src/node/consensus.rs-774-
+src/node/consensus.rs-775-    #[test]
+src/node/consensus.rs-776-    fn finalized_ignores_votes_with_wrong_target_number() {
+src/node/consensus.rs-777-        vote_pool::drain();
+src/node/consensus.rs-778-
+src/node/consensus.rs-779-        let chain_spec = Arc::new(BscChainSpec::from(
+src/node/consensus.rs-780-            ChainSpecBuilder::mainnet()
+src/node/consensus.rs-781-                .with_fork(BscHardfork::Plato, ForkCondition::Block(0))
+src/node/consensus.rs-782-                .build(),
+src/node/consensus.rs-783-        ));
+src/node/consensus.rs-784-
+src/node/consensus.rs-785-        let (tx, _rx) = mpsc::unbounded_channel::<BeaconEngineMessage<BscPayloadTypes>>();
+src/node/consensus.rs-786-        let engine = BscForkChoiceEngine::new(
+src/node/consensus.rs-787-            TestProvider,
+src/node/consensus.rs-788-            ConsensusEngineHandle::new(tx),
+src/node/consensus.rs-789-            chain_spec,
+src/node/consensus.rs-790-        );
+src/node/consensus.rs-791-
+--
+src/node/consensus.rs-846-            data: wrong_vote_data,
+src/node/consensus.rs-847-        };
+src/node/consensus.rs-848-        vote_pool::put_vote(vote1);
+src/node/consensus.rs-849-        vote_pool::put_vote(vote2);
+src/node/consensus.rs-850-
+src/node/consensus.rs-851-        // Finality should NOT advance - votes have wrong target
+src/node/consensus.rs:852:        let finalized = engine.get_finalized_number_and_hash(&head).unwrap();
+src/node/consensus.rs-853-        assert_eq!(finalized, (7, fallback_hash), "votes with wrong target should be ignored");
+src/node/consensus.rs-854-
+src/node/consensus.rs-855-        vote_pool::drain();
+src/node/consensus.rs-856-    }
+src/node/consensus.rs-857-
+src/node/consensus.rs-858-    #[test]
+src/node/consensus.rs-859-    fn finalized_no_advance_when_head_not_direct_child_of_justified() {
+src/node/consensus.rs-860-        // BEP-648 requires head.number - 1 == current_justified_number
+src/node/consensus.rs-861-        // If there's a gap, finality should not advance via vote pool
+src/node/consensus.rs-862-        vote_pool::drain();
+src/node/consensus.rs-863-
+src/node/consensus.rs-864-        let chain_spec = Arc::new(BscChainSpec::from(
+src/node/consensus.rs-865-            ChainSpecBuilder::mainnet()
+src/node/consensus.rs-866-                .with_fork(BscHardfork::Plato, ForkCondition::Block(0))
+src/node/consensus.rs-867-                .build(),
+src/node/consensus.rs-868-        ));
+src/node/consensus.rs-869-
+src/node/consensus.rs-870-        let (tx, _rx) = mpsc::unbounded_channel::<BeaconEngineMessage<BscPayloadTypes>>();
+src/node/consensus.rs-871-        let engine = BscForkChoiceEngine::new(
+src/node/consensus.rs-872-            TestProvider,

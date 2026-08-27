@@ -1,0 +1,857 @@
+=== [A] VOTE JOURNAL: apa yang di-persist & di-load? ===
+
+----- FILE: src/node/vote_journal.rs -----
+     1	use std::collections::{HashMap, VecDeque};
+     2	use std::fs::{self, File, OpenOptions};
+     3	use std::io::{BufRead, BufReader, Write};
+     4	use std::path::{Path, PathBuf};
+     5	use std::sync::{LazyLock, Mutex};
+     6	
+     7	// no top-level B256 import; tests import it under cfg(test)
+     8	
+     9	use crate::consensus::parlia::vote::{VoteData, VoteEnvelope};
+    10	
+    11	/// Maximum number of recent vote entries to keep in memory and on disk.
+    12	const MAX_RECENT_ENTRIES: usize = 512;
+    13	/// Scope for malicious vote slashing checks (in blocks).
+    14	pub const MALICIOUS_VOTE_SLASH_SCOPE: u64 = 256;
+    15	/// Upper bound window for forward-looking rule checks.
+    16	pub const UPPER_LIMIT_OF_VOTE_BLOCK_NUMBER: u64 = 11; // keep consistent with BSC
+    17	
+    18	/// Simple LRU-like cache keyed by `target_number` with FIFO eviction.
+    19	#[derive(Default)]
+    20	struct VoteDataLru {
+    21	    capacity: usize,
+    22	    order: VecDeque<u64>,
+    23	    map: HashMap<u64, VoteData>,
+    24	}
+    25	
+    26	impl VoteDataLru {
+    27	    fn new(capacity: usize) -> Self { Self { capacity, order: VecDeque::new(), map: HashMap::new() } }
+    28	
+    29	    fn add(&mut self, key: u64, value: VoteData) {
+    30	        if !self.map.contains_key(&key) {
+    31	            self.order.push_back(key);
+    32	            if self.order.len() > self.capacity {
+    33	                if let Some(old) = self.order.pop_front() {
+    34	                    self.map.remove(&old);
+    35	                }
+    36	            }
+    37	        }
+    38	        self.map.insert(key, value);
+    39	    }
+    40	
+    41	    fn contains(&self, key: u64) -> bool { self.map.contains_key(&key) }
+    42	
+    43	    fn get(&self, key: u64) -> Option<VoteData> { self.map.get(&key).cloned() }
+    44	
+    45	    // no additional methods
+    46	}
+    47	
+    48	/// On-disk journal of produced votes with an in-memory cache for rule checks.
+    49	pub struct VoteJournal {
+    50	    path: PathBuf,
+    51	    lru: VoteDataLru,
+    52	}
+    53	
+    54	impl VoteJournal {
+    55	    fn resolve_default_path() -> PathBuf {
+    56	        // Priority: BSC_VOTE_JOURNAL_DIR -> RETH_DATADIR -> ./voteJournal
+    57	        if let Ok(dir) = std::env::var("BSC_VOTE_JOURNAL_DIR") { return PathBuf::from(dir).join("votes.jsonl"); }
+    58	        if let Ok(reth_dir) = std::env::var("RETH_DATADIR") { return PathBuf::from(reth_dir).join("voteJournal").join("votes.jsonl"); }
+    59	        PathBuf::from("voteJournal").join("votes.jsonl")
+    60	    }
+    61	
+    62	    fn ensure_parent_dir(path: &Path) {
+    63	        if let Some(parent) = path.parent() { let _ = fs::create_dir_all(parent); }
+    64	    }
+    65	
+    66	    fn open_file_append(path: &Path) -> std::io::Result<File> {
+    67	        Self::ensure_parent_dir(path);
+    68	        OpenOptions::new().create(true).append(true).open(path)
+    69	    }
+    70	
+    71	    fn open_file_read(path: &Path) -> std::io::Result<File> { OpenOptions::new().read(true).open(path) }
+    72	
+    73	    fn load_from_disk(path: &Path) -> VoteDataLru {
+    74	        let mut lru = VoteDataLru::new(MAX_RECENT_ENTRIES);
+    75	        if let Ok(file) = Self::open_file_read(path) {
+    76	            let reader = BufReader::new(file);
+    77	            // Read all lines and keep the last MAX_RECENT_ENTRIES
+    78	            // Each line is expected to be a JSON-serialized VoteEnvelope
+    79	            let mut buf: Vec<VoteData> = Vec::with_capacity(MAX_RECENT_ENTRIES);
+    80	            for line in reader.lines().map_while(Result::ok) {
+    81	                if line.is_empty() { continue; }
+    82	                if let Ok(env) = serde_json::from_str::<VoteEnvelope>(&line) {
+    83	                    buf.push(env.data);
+    84	                    if buf.len() > MAX_RECENT_ENTRIES { buf.remove(0); }
+    85	                }
+    86	            }
+    87	            for vd in buf { lru.add(vd.target_number, vd); }
+    88	        }
+    89	        lru
+    90	    }
+    91	
+    92	    fn new(path: PathBuf) -> Self {
+    93	        let lru = Self::load_from_disk(&path);
+    94	        Self { path, lru }
+    95	    }
+    96	
+    97	    /// Check vote rules against the in-memory buffer.
+    98	    /// Returns true if the vote is allowed under rules, along with the provided source/target context.
+    99	    pub fn under_rules(&self, source_number: u64, target_number: u64) -> bool {
+   100	        // Rule 1: must not publish two distinct votes for the same height
+   101	        if self.lru.contains(target_number) { 
+   102	            tracing::trace!(target: "bsc::vote", reason = "duplicate-height", target_number=target_number, "skip vote production");
+   103	            return false; 
+   104	        }
+   105	
+   106	        // Rule 2: must not vote within the span of its other votes
+   107	        // Backward window
+   108	        let mut block_number = source_number.saturating_add(1);
+   109	        if block_number + MALICIOUS_VOTE_SLASH_SCOPE < target_number {
+   110	            block_number = target_number.saturating_sub(MALICIOUS_VOTE_SLASH_SCOPE);
+   111	        }
+   112	        while block_number < target_number {
+   113	            if let Some(vd) = self.lru.get(block_number) {
+   114	                if vd.source_number > source_number { 
+   115	                    tracing::trace!(target: "bsc::vote", reason = "backward-window", block_number=block_number, source_number=source_number, vd.source_number=vd.source_number, "skip vote production");
+   116	                    return false; 
+   117	                }
+   118	            }
+   119	            block_number += 1;
+   120	        }
+   121	        // Forward window
+   122	        let mut bn = target_number + 1;
+   123	        let upper = target_number + UPPER_LIMIT_OF_VOTE_BLOCK_NUMBER;
+   124	        while bn <= upper {
+   125	            if let Some(vd) = self.lru.get(bn) {
+   126	                if vd.source_number < source_number { 
+   127	                    tracing::trace!(target: "bsc::vote", reason = "forward-window", block_number=bn, source_number=source_number, vd.source_number=vd.source_number, "skip vote production");
+   128	                    return false; 
+   129	                }
+   130	            }
+   131	            bn += 1;
+   132	        }
+   133	        true
+   134	    }
+   135	
+   136	    /// Append a vote to the journal and update the in-memory cache.
+   137	    pub fn write_vote(&mut self, env: &VoteEnvelope) -> std::io::Result<()> {
+   138	        // Allow memory-only mode via env toggle.
+   139	        let mem_only = std::env::var("BSC_VOTE_JOURNAL_MEMORY_ONLY")
+   140	            .map(|v| matches!(v.as_str(), "1" | "true" | "TRUE" | "True"))
+   141	            .unwrap_or(false);
+   142	        if !mem_only {
+   143	            let mut file = Self::open_file_append(&self.path)?;
+   144	            let line = serde_json::to_string(env).unwrap_or_else(|_| String::new());
+   145	            if !line.is_empty() {
+   146	                file.write_all(line.as_bytes())?;
+   147	                file.write_all(b"\n")?;
+   148	                file.flush()?;
+   149	            }
+   150	        }
+   151	        self.lru.add(env.data.target_number, env.data);
+   152	        Ok(())
+   153	    }
+   154	}
+   155	
+   156	/// Global vote journal instance, initialized lazily on first use.
+   157	static GLOBAL_JOURNAL: LazyLock<Mutex<VoteJournal>> = LazyLock::new(|| {
+   158	    let path = VoteJournal::resolve_default_path();
+   159	    Mutex::new(VoteJournal::new(path))
+   160	});
+   161	
+   162	/// Get a guard to the global vote journal.
+   163	pub fn global() -> std::sync::MutexGuard<'static, VoteJournal> { GLOBAL_JOURNAL.lock().expect("vote journal poisoned") }
+   164	
+   165	/// Helper for external modules to check the rules via global journal.
+   166	pub fn under_rules(source_number: u64, target_number: u64) -> bool { global().under_rules(source_number, target_number) }
+   167	
+   168	/// Helper for external modules to persist a signed vote via global journal.
+   169	pub fn persist_vote(env: &VoteEnvelope) -> Result<(), String> {
+   170	    global().write_vote(env).map_err(|e| format!("Failed to write vote journal: {e}"))
+   171	}
+   172	
+   173	#[cfg(test)]
+   174	mod tests {
+   175	    use super::*;
+   176	    use alloy_primitives::B256;
+   177	
+   178	    fn tmp_path(name: &str) -> PathBuf {
+   179	        let ts = std::time::SystemTime::now()
+   180	            .duration_since(std::time::UNIX_EPOCH)
+   181	            .unwrap()
+   182	            .as_nanos();
+   183	        std::env::temp_dir().join(format!("{}_{}.jsonl", name, ts))
+   184	    }
+   185	
+   186	    fn mk_env(src_n: u64, src_h: B256, tgt_n: u64, tgt_h: B256) -> VoteEnvelope {
+   187	        VoteEnvelope {
+   188	            vote_address: Default::default(),
+   189	            signature: Default::default(),
+   190	            data: VoteData { source_number: src_n, source_hash: src_h, target_number: tgt_n, target_hash: tgt_h },
+   191	        }
+   192	    }
+   193	
+   194	    #[test]
+   195	    fn rule1_duplicate_height_disallowed() {
+   196	        let path = tmp_path("journal_rule1");
+   197	        let mut j = VoteJournal::new(path);
+   198	        let env = mk_env(90, B256::from([1u8; 32]), 100, B256::from([2u8; 32]));
+   199	        j.write_vote(&env).unwrap();
+   200	        assert!(!j.under_rules(95, 100));
+   201	    }
+   202	
+   203	    #[test]
+   204	    fn rule2_backward_across_span_disallowed() {
+   205	        let path = tmp_path("journal_rule2_back");
+   206	        let mut j = VoteJournal::new(path);
+   207	        // Previous vote with target 125 and source 120
+   208	        let env = mk_env(120, B256::from([3u8; 32]), 125, B256::from([4u8; 32]));
+   209	        j.write_vote(&env).unwrap();
+   210	        // New vote spans across: source 110, target 130 should be invalid (sees prior at 125 with higher source)
+   211	        assert!(!j.under_rules(110, 130));
+   212	    }
+   213	
+   214	    #[test]
+   215	    fn rule2_forward_within_span_disallowed() {
+   216	        let path = tmp_path("journal_rule2_forward");
+   217	        let mut j = VoteJournal::new(path);
+   218	        // Previous vote with target 110 and lower source 90
+   219	        let env = mk_env(90, B256::from([5u8; 32]), 110, B256::from([6u8; 32]));
+   220	        j.write_vote(&env).unwrap();
+   221	        // New vote source 100, target 105: forward window includes 106..116; contains 110 with vd.source=90 < 100 => invalid
+   222	        assert!(!j.under_rules(100, 105));
+   223	    }
+   224	
+   225	    #[test]
+   226	    fn allowed_vote_when_no_conflict() {
+   227	        let path = tmp_path("journal_ok");
+   228	        let mut j = VoteJournal::new(path);
+   229	        // Old vote far behind
+   230	        let env = mk_env(80, B256::from([7u8; 32]), 90, B256::from([8u8; 32]));
+   231	        j.write_vote(&env).unwrap();
+   232	        assert!(j.under_rules(100, 110));
+   233	    }
+   234	
+   235	    #[test]
+   236	    fn persistence_reloads_buffer() {
+   237	        let path = tmp_path("journal_persist");
+   238	        {
+   239	            let mut j = VoteJournal::new(path.clone());
+   240	            let env1 = mk_env(10, B256::from([9u8; 32]), 20, B256::from([10u8; 32]));
+   241	            let env2 = mk_env(30, B256::from([11u8; 32]), 40, B256::from([12u8; 32]));
+   242	            j.write_vote(&env1).unwrap();
+   243	            j.write_vote(&env2).unwrap();
+   244	        }
+   245	        // Reopen
+   246	        let j2 = VoteJournal::new(path);
+   247	        // Rule1: contains 40
+   248	        assert!(!j2.under_rules(35, 40));
+   249	        // Rule2 forward: with source 35 target 33, forward window includes 34..44; 40 present with vd.source=30 < 35 => invalid
+   250	        assert!(!j2.under_rules(35, 33));
+   251	    }
+   252	}
+
+
+=== [B] SEMUA PEMANGGIL pool (siapa konsumsi drain/get_votes/fetch_*) ===
+--- konteks pemanggil (30 baris sekitar tiap hit) ---
+
+----- FILE: src/node/vote_producer.rs -----
+     1	use std::collections::HashSet;
+     2	use std::sync::{
+     3	    atomic::{AtomicBool, AtomicU64, Ordering},
+     4	    Arc, LazyLock, Mutex,
+     5	};
+     6	
+     7	use alloy_consensus::{BlockHeader, Header};
+     8	use alloy_primitives::B256;
+     9	
+    10	use crate::chainspec::BscChainSpec;
+    11	use crate::consensus::parlia::constants::K_ANCESTOR_GENERATION_DEPTH;
+    12	use crate::consensus::parlia::util::calculate_millisecond_timestamp;
+    13	use crate::consensus::parlia::{
+    14	    bls_signer, provider::SnapshotProvider, vote::VoteData, votes, VoteAddress,
+    15	};
+    16	use crate::hardforks::BscHardforks;
+    17	use crate::metrics::BscVoteMetrics;
+    18	use crate::node::evm::util::get_cannonical_header_from_cache;
+    19	use crate::node::vote_journal;
+    20	
+    21	/// Number of blocks to wait after mining becomes enabled before producing votes.
+    22	/// This mirrors geth's VoteManager warm-up (blocksNumberSinceMining = 40) to avoid
+    23	/// double-voting when switching between primary/backup validators.
+    24	const DEFAULT_WARMUP_BLOCKS: u64 = 40;
+    25	/// Extra safety margin for network propagation of votes.
+    26	const TIME_FOR_BROADCAST_MS: u64 = 50; // Similar to geth
+    27	
+    28	/// Dedup recently produced votes by target hash to avoid re-signing/spam.
+    29	static PRODUCED_TARGETS: LazyLock<Mutex<schnellru::LruMap<B256, (), schnellru::ByLength>>> =
+    30	    LazyLock::new(|| Mutex::new(schnellru::LruMap::new(schnellru::ByLength::new(2048))));
+    31	
+    32	static START_VOTE: AtomicBool = AtomicBool::new(true);
+    33	static BLOCKS_SINCE_MINING: AtomicU64 = AtomicU64::new(0);
+    34	static VOTEADDR_INDEX: LazyLock<
+    35	    Mutex<schnellru::LruMap<B256, HashSet<VoteAddress>, schnellru::ByLength>>,
+    36	> = LazyLock::new(|| Mutex::new(schnellru::LruMap::new(schnellru::ByLength::new(1024))));
+    37	static VOTE_METRICS: LazyLock<BscVoteMetrics> = LazyLock::new(BscVoteMetrics::default);
+    38	
+    39	/// Control vote production during sync similar to geth's Start/Done/Failed events.
+    40	pub fn set_downloader_active(active: bool) {
+    41	    // When downloader is active, pause voting; resume when it's done/failed
+    42	    START_VOTE.store(!active, Ordering::Relaxed);
+    43	}
+    44	
+    45	fn warmup_blocks() -> u64 {
+    46	    std::env::var("BSC_VOTE_WARMUP_BLOCKS")
+    47	        .ok()
+    48	        .and_then(|s| s.parse::<u64>().ok())
+    49	        .filter(|&v| v > 0)
+    50	        .unwrap_or(DEFAULT_WARMUP_BLOCKS)
+    51	}
+    52	
+    53	/// Attempt to produce and broadcast a vote for the given canonical head.
+    54	///
+    55	/// Safety checks:
+    56	/// - Luban active at this block
+    57	/// - Global BLS signer initialized
+    58	/// - Local BLS public key is present in validator set for parent snapshot and non-zero
+    59	/// - Not already produced for this target hash (LRU)
+    60	pub fn maybe_produce_and_broadcast_for_head(
+    61	    chain_spec: Arc<BscChainSpec>,
+    62	    snapshot_provider: &dyn SnapshotProvider,
+    63	    head: &Header,
+    64	) {
+    65	    // Only vote when mining is enabled (similar to geth behavior)
+    66	    let mining_enabled = crate::node::miner::config::get_global_mining_config()
+    67	        .map(|c| c.is_mining_enabled())
+    68	        .unwrap_or(false);
+    69	    if !mining_enabled {
+    70	        BLOCKS_SINCE_MINING.store(0, Ordering::Relaxed);
+    71	        tracing::debug!(target: "bsc::vote", reason = "mining-disabled", "skip vote production");
+    72	        return;
+    73	    }
+    74	
+    75	    // Respect downloader gating
+    76	    if !START_VOTE.load(Ordering::Relaxed) {
+    77	        tracing::debug!(target: "bsc::vote", reason = "downloader-active", "skip vote production");
+    78	        return;
+    79	    }
+    80	    // Only vote post-Luban
+    81	    if !chain_spec.is_luban_active_at_block(head.number()) {
+    82	        tracing::debug!(target: "bsc::vote", reason = "pre-luban", block=head.number(), "skip vote production");
+    83	        return;
+    84	    }
+    85	
+    86	    // Require signer
+    87	    if !bls_signer::is_bls_signer_initialized() {
+    88	        tracing::debug!(target: "bsc::vote", reason = "bls-not-initialized", "skip vote production");
+    89	        return;
+    90	    }
+    91	
+    92	    // Target block is the current head (parent of next block to be attested)
+    93	    let target_number = head.number();
+    94	    let target_hash = head.hash_slow();
+    95	
+    96	    // LRU de-dup on target hash
+    97	    {
+    98	        let guard = PRODUCED_TARGETS.lock();
+    99	        match guard {
+   100	            Ok(mut lru) => {
+   101	                if lru.get(&target_hash).is_some() {
+   102	                    tracing::debug!(target: "bsc::vote", reason = "dup-target", target_hash=%format!("0x{:x}", target_hash), "skip vote production");
+   103	                    return;
+   104	                }
+   105	                lru.insert(target_hash, ());
+   106	            }
+   107	            Err(e) => {
+   108	                tracing::error!(target: "bsc::vote", error=%e, "LRU lock poisoned (produced_targets)");
+   109	                return;
+   110	            }
+   111	        }
+   112	    }
+   113	
+   114	    // Enforce warm-up delay since mining started
+   115	    let threshold = warmup_blocks();
+   116	    let cnt = BLOCKS_SINCE_MINING.fetch_add(1, Ordering::Relaxed) + 1;
+   117	    if cnt <= threshold {
+   118	        tracing::debug!(target: "bsc::vote", reason = "warmup", count=cnt, threshold=threshold, "skip vote production");
+   119	        return;
+   120	    }
+   121	    // Clamp to threshold to avoid unbounded growth
+   122	    BLOCKS_SINCE_MINING.store(threshold, Ordering::Relaxed);
+   123	
+   124	    // Use current header's snapshot to determine source (last justified)
+   125	    let snap = match snapshot_provider.snapshot_by_hash(&target_hash) {
+   126	        Some(s) => s,
+   127	        None => {
+   128	            tracing::debug!(target: "bsc::vote", reason = "missing-snapshot", target_hash=%format!("0x{:x}", target_hash), "skip vote production");
+   129	            return;
+   130	        }
+   131	    };
+   132	
+   133	    // Verify local validator is part of current validator set and has a non-zero vote address
+   134	    let my_vote_addr = match bls_signer::global_bls_public_key() {
+   135	        Ok(pk) => pk,
+   136	        Err(_) => return,
+   137	    };
+   138	
+   139	    // O(1) membership via per-snapshot vote address index cached in LRU
+   140	    let guard = VOTEADDR_INDEX.lock();
+   141	    let set = match guard {
+   142	        Ok(mut g) => {
+   143	            if let Some(s) = g.get(&snap.block_hash) {
+   144	                s.clone()
+   145	            } else {
+   146	                let mut hs = HashSet::with_capacity(snap.validators_map.len());
+   147	                for info in snap.validators_map.values() {
+   148	                    if info.vote_addr != VoteAddress::ZERO {
+   149	                        hs.insert(info.vote_addr);
+   150	                    }
+   151	                }
+   152	                g.insert(snap.block_hash, hs.clone());
+   153	                hs
+   154	            }
+   155	        }
+   156	        Err(e) => {
+   157	            tracing::error!(target: "bsc::vote", error=%e, "LRU lock poisoned (voteaddr index)");
+   158	            return;
+   159	        }
+   160	    };
+   161	
+   162	    let is_validator = set.contains(&my_vote_addr);
+   163	    drop(set);
+   164	    if !is_validator {
+   165	        tracing::debug!(target: "bsc::vote", reason = "not-validator", "skip vote production");
+   166	        return;
+   167	    }
+   168	
+   169	    // Too-late-to-vote guard: ensure we have time to broadcast before next block assembly
+   170	    let cur_ms = calculate_millisecond_timestamp(head);
+   171	    let count = if chain_spec.is_fermi_active_at_timestamp(head.number(), head.timestamp()) {
+   172	        K_ANCESTOR_GENERATION_DEPTH
+   173	    } else {
+   174	        1
+   175	    };
+   176	    let vote_assemble_ms = cur_ms.saturating_add(snap.block_interval * count);
+   177	    let now_ms = std::time::SystemTime::now()
+   178	        .duration_since(std::time::UNIX_EPOCH)
+   179	        .map(|d| d.as_millis() as u64)
+   180	        .unwrap_or(u64::MAX);
+   181	    if now_ms.saturating_add(TIME_FOR_BROADCAST_MS) > vote_assemble_ms {
+   182	        tracing::debug!(target: "bsc::vote", reason = "too-late", now_ms=now_ms, vote_assemble_ms=vote_assemble_ms, "skip vote production");
+   183	        return;
+   184	    }
+   185	    // Compose vote data: source = last justified from snapshot; target = head.hash/number
+   186	    let mut source_number = snap.vote_data.target_number;
+   187	    let mut source_hash = snap.vote_data.target_hash;
+   188	
+   189	    // if source_hash is zero, it loads genesis hash as source.
+   190	    // once one attestation generated, attestation of snap would not be nil forever basically
+   191	    // ref: https://github.com/bnb-chain/bsc/blob/583cfec3ea811fb124e6812aabd190555d5aeabc/consensus/parlia/parlia.go#L2161
+   192	    if source_hash == B256::ZERO {
+   193	        match get_cannonical_header_from_cache(0) {
+   194	            Some(genesis_header) => {
+   195	                source_number = genesis_header.number();
+   196	                source_hash = genesis_header.hash_slow();
+   197	            }
+   198	            None => {
+   199	                tracing::debug!(target: "bsc::vote", reason = "zero-source", "skip vote production, genesis header not found");
+   200	                return;
+   201	            }
+   202	        }
+   203	    }
+   204	
+   205	    // Check vote rules against local journal to prevent slashing and double votes.
+   206	    if !vote_journal::under_rules(source_number, target_number) {
+   207	        tracing::debug!(target: "bsc::vote", reason = "under-rules-failed", source_number=source_number, target_number=target_number, "skip vote production");
+   208	        return;
+   209	    }
+   210	
+   211	    let data = VoteData { source_number, source_hash, target_number, target_hash };
+   212	
+   213	    // Sign and insert/broadcast
+   214	    match bls_signer::sign_vote_with_global(data) {
+   215	        Ok(envelope) => {
+   216	            // Persist in journal first to avoid vote loss due to failures.
+   217	            if let Err(e) = vote_journal::persist_vote(&envelope) {
+   218	                tracing::error!(target: "bsc::vote", error=%e, "Failed to write vote into journal");
+   219	                VOTE_METRICS.vote_journal_errors_total.increment(1);
+   220	                // Continue despite journal error; do not halt voting pipeline.
+   221	            }
+   222	            // insert into local pool
+   223	            tracing::trace!(target: "bsc::vote", "insert self vote into local pool, target_number: {}, target_hash: {}", data.target_number, data.target_hash);
+   224	            votes::put_vote(envelope.clone());
+   225	            // broadcast to peers
+   226	            crate::node::network::bsc_protocol::registry::broadcast_votes(vec![envelope]);
+   227	        }
+   228	        Err(e) => {
+   229	            tracing::warn!(target: "bsc::vote", error=%e, "Failed to sign vote");
+   230	            VOTE_METRICS.vote_signing_errors_total.increment(1);
+   231	        }
+   232	    }
+   233	}
+
+
+=== [C] MALICIOUS VOTE MONITOR: apa yang dilakukan dengan deteksi ===
+
+----- FILE: src/consensus/parlia/malicious_vote_monitor.rs -----
+     1	//! Malicious vote monitor.
+     2	//!
+     3	//! Detects voting rule violations for BSC Parlia fast-finality:
+     4	//! - **Rule 1**: A validator must not publish two distinct votes for the same height.
+     5	//! - **Rule 2**: A validator must not vote within the span of its other votes.
+     6	//!
+     7	//! Ported from geth `core/monitor/malicious_vote_monitor.go`.
+     8	
+     9	use std::collections::HashMap;
+    10	
+    11	use alloy_primitives::BlockNumber;
+    12	use lru::LruCache;
+    13	use std::num::NonZero;
+    14	
+    15	use super::vote::{VoteAddress, VoteEnvelope};
+    16	
+    17	/// Maximum number of recent votes to track per validator.
+    18	const MAX_SIZE_OF_RECENT_ENTRY: usize = 512;
+    19	
+    20	/// Scope in blocks for malicious vote slashing eligibility.
+    21	const MALICIOUS_VOTE_SLASH_SCOPE: u64 = 256;
+    22	
+    23	/// Upper limit of vote block number offset (matches geth's `upperLimitOfVoteBlockNumber`).
+    24	const UPPER_LIMIT_OF_VOTE_BLOCK_NUMBER: u64 = 11;
+    25	
+    26	/// Monitors incoming votes for rule violations and increments geth-compatible metrics
+    27	/// (`monitor/maliciousVote/violateRule1`, `monitor/maliciousVote/violateRule2`).
+    28	#[derive(Default)]
+    29	pub struct MaliciousVoteMonitor {
+    30	    /// Per-validator LRU cache mapping target_number → VoteEnvelope.
+    31	    cur_votes: HashMap<VoteAddress, LruCache<u64, VoteEnvelope>>,
+    32	}
+    33	
+    34	impl MaliciousVoteMonitor {
+    35	    pub fn new() -> Self {
+    36	        Self { cur_votes: HashMap::with_capacity(21) }
+    37	    }
+    38	
+    39	    /// Check a new vote against previously seen votes for the same validator.
+    40	    /// Returns `true` if a conflict (malicious vote) is detected.
+    41	    pub fn conflict_detect(
+    42	        &mut self,
+    43	        new_vote: &VoteEnvelope,
+    44	        pending_block_number: BlockNumber,
+    45	    ) -> bool {
+    46	        let vote_address = new_vote.vote_address;
+    47	
+    48	        // Ensure LRU cache exists for this validator
+    49	        let vote_buffer = self.cur_votes.entry(vote_address).or_insert_with(|| {
+    50	            LruCache::new(NonZero::new(MAX_SIZE_OF_RECENT_ENTRY).unwrap())
+    51	        });
+    52	
+    53	        let source_number = new_vote.data.source_number;
+    54	        let target_number = new_vote.data.target_number;
+    55	
+    56	        // Basic scope check
+    57	        if target_number + MALICIOUS_VOTE_SLASH_SCOPE <= pending_block_number {
+    58	            return false;
+    59	        }
+    60	
+    61	        // Determine scan range
+    62	        let mut block_number = source_number + 1;
+    63	        if block_number + MALICIOUS_VOTE_SLASH_SCOPE <= pending_block_number {
+    64	            block_number = pending_block_number - MALICIOUS_VOTE_SLASH_SCOPE + 1;
+    65	        }
+    66	
+    67	        let new_vote_hash = new_vote.data.hash();
+    68	
+    69	        while block_number <= pending_block_number + UPPER_LIMIT_OF_VOTE_BLOCK_NUMBER {
+    70	            if let Some(existing_vote) = vote_buffer.get(&block_number) {
+    71	                let mut malicious = false;
+    72	
+    73	                // Rule 1: same target_number, different vote hash
+    74	                if block_number == target_number && existing_vote.data.hash() != new_vote_hash {
+    75	                    metrics::counter!("monitor.maliciousVote.violateRule1").increment(1);
+    76	                    malicious = true;
+    77	                }
+    78	                // Rule 2: overlapping vote spans
+    79	                else if (block_number < target_number
+    80	                    && existing_vote.data.source_number > source_number)
+    81	                    || (block_number > target_number
+    82	                        && existing_vote.data.source_number < source_number)
+    83	                {
+    84	                    metrics::counter!("monitor.maliciousVote.violateRule2").increment(1);
+    85	                    malicious = true;
+    86	                }
+    87	
+    88	                if malicious {
+    89	                    tracing::warn!(
+    90	                        target: "bsc::vote",
+    91	                        validator = ?vote_address,
+    92	                        existing_target = existing_vote.data.target_number,
+    93	                        existing_source = existing_vote.data.source_number,
+    94	                        new_target = target_number,
+    95	                        new_source = source_number,
+    96	                        "Malicious vote detected"
+    97	                    );
+    98	                    return true;
+    99	                }
+   100	            }
+   101	            block_number += 1;
+   102	        }
+   103	
+   104	        // Store the new vote (overwrite if target_number already exists)
+   105	        vote_buffer.put(target_number, new_vote.clone());
+   106	        false
+   107	    }
+   108	}
+   109	
+   110	#[cfg(test)]
+   111	mod tests {
+   112	    use super::*;
+   113	    use crate::consensus::parlia::vote::{VoteData, VoteSignature};
+   114	    use alloy_primitives::B256;
+   115	
+   116	    fn make_vote(
+   117	        address_byte: u8,
+   118	        source_number: u64,
+   119	        target_number: u64,
+   120	        target_hash_byte: u8,
+   121	    ) -> VoteEnvelope {
+   122	        let mut address = VoteAddress::default();
+   123	        address[0] = address_byte;
+   124	        VoteEnvelope {
+   125	            vote_address: address,
+   126	            signature: VoteSignature::default(),
+   127	            data: VoteData {
+   128	                source_number,
+   129	                source_hash: B256::from([source_number as u8; 32]),
+   130	                target_number,
+   131	                target_hash: B256::from([target_hash_byte; 32]),
+   132	            },
+   133	        }
+   134	    }
+   135	
+   136	    #[test]
+   137	    fn no_conflict_for_identical_vote() {
+   138	        let mut monitor = MaliciousVoteMonitor::new();
+   139	        let vote = make_vote(1, 10, 20, 0xAA);
+   140	        assert!(!monitor.conflict_detect(&vote, 20));
+   141	        // Same vote again (same hash) → no conflict
+   142	        assert!(!monitor.conflict_detect(&vote, 20));
+   143	    }
+   144	
+   145	    #[test]
+   146	    fn detects_rule1_violation() {
+   147	        let mut monitor = MaliciousVoteMonitor::new();
+   148	        let vote1 = make_vote(1, 10, 20, 0xAA);
+   149	        let vote2 = make_vote(1, 10, 20, 0xBB); // same target_number, different hash
+   150	        assert!(!monitor.conflict_detect(&vote1, 20));
+   151	        assert!(monitor.conflict_detect(&vote2, 20));
+   152	    }
+   153	
+   154	    #[test]
+   155	    fn detects_rule2_violation() {
+   156	        let mut monitor = MaliciousVoteMonitor::new();
+   157	        // vote1: source=10, target=20
+   158	        let vote1 = make_vote(1, 10, 20, 0xAA);
+   159	        // vote2: source=15, target=18 — spans overlap (18 < 20 and source 15 > 10)
+   160	        let vote2 = make_vote(1, 15, 18, 0xCC);
+   161	        assert!(!monitor.conflict_detect(&vote1, 20));
+   162	        assert!(monitor.conflict_detect(&vote2, 20));
+   163	    }
+   164	
+   165	    #[test]
+   166	    fn different_validators_no_conflict() {
+   167	        let mut monitor = MaliciousVoteMonitor::new();
+   168	        let vote1 = make_vote(1, 10, 20, 0xAA);
+   169	        let vote2 = make_vote(2, 10, 20, 0xBB); // different validator
+   170	        assert!(!monitor.conflict_detect(&vote1, 20));
+   171	        assert!(!monitor.conflict_detect(&vote2, 20));
+   172	    }
+   173	}
+
+src/node/vote_journal.rs-8-
+src/node/vote_journal.rs-9-use crate::consensus::parlia::vote::{VoteData, VoteEnvelope};
+src/node/vote_journal.rs-10-
+src/node/vote_journal.rs-11-/// Maximum number of recent vote entries to keep in memory and on disk.
+src/node/vote_journal.rs-12-const MAX_RECENT_ENTRIES: usize = 512;
+src/node/vote_journal.rs:13:/// Scope for malicious vote slashing checks (in blocks).
+src/node/vote_journal.rs-14-pub const MALICIOUS_VOTE_SLASH_SCOPE: u64 = 256;
+src/node/vote_journal.rs-15-/// Upper bound window for forward-looking rule checks.
+src/node/vote_journal.rs-16-pub const UPPER_LIMIT_OF_VOTE_BLOCK_NUMBER: u64 = 11; // keep consistent with BSC
+src/node/vote_journal.rs-17-
+src/node/vote_journal.rs-18-/// Simple LRU-like cache keyed by `target_number` with FIFO eviction.
+src/node/vote_journal.rs-19-#[derive(Default)]
+src/node/vote_journal.rs-20-struct VoteDataLru {
+src/node/vote_journal.rs-21-    capacity: usize,
+src/node/vote_journal.rs-22-    order: VecDeque<u64>,
+src/node/vote_journal.rs-23-    map: HashMap<u64, VoteData>,
+src/node/vote_journal.rs-24-}
+src/node/vote_journal.rs-25-
+src/node/vote_journal.rs-26-impl VoteDataLru {
+src/node/vote_journal.rs-27-    fn new(capacity: usize) -> Self { Self { capacity, order: VecDeque::new(), map: HashMap::new() } }
+src/node/vote_journal.rs-28-
+--
+src/node/network/block_import/service.rs-241-                        // concurrent forks are routine.
+src/node/network/block_import/service.rs-242-                        //
+src/node/network/block_import/service.rs-243-                        // This aligns with geth's behavior: geth's fetcher only
+src/node/network/block_import/service.rs-244-                        // drops a peer when header verification fails
+src/node/network/block_import/service.rs-245-                        // (verifyHeader), never when block execution fails
+src/node/network/block_import/service.rs:246:                        // (insertChain). Truly malicious peers are still caught by
+src/node/network/block_import/service.rs-247-                        // the network layer's BadMessage / BadProtocol penalties.
+src/node/network/block_import/service.rs-248-                        tracing::debug!(
+src/node/network/block_import/service.rs-249-                            target: "bsc::block_import",
+src/node/network/block_import/service.rs-250-                            block_hash = %header.hash_slow(),
+src/node/network/block_import/service.rs-251-                            block_number = header.number,
+src/node/network/block_import/service.rs-252-                            %validation_error,
+src/node/network/block_import/service.rs-253-                            peer = %peer_id,
+src/node/network/block_import/service.rs-254-                            "New payload returned Invalid - not penalizing peer"
+src/node/network/block_import/service.rs-255-                        );
+src/node/network/block_import/service.rs-256-                        None
+src/node/network/block_import/service.rs-257-                    }
+src/node/network/block_import/service.rs-258-                    PayloadStatusEnum::Syncing => {
+src/node/network/block_import/service.rs-259-                        // Parent block is missing. Launch fork-aware ancestor
+src/node/network/block_import/service.rs-260-                        // recovery rather than a naive range fetch + premature
+src/node/network/block_import/service.rs-261-                        // FCU. The recovery task also owns the final FCU.
+--
+./src/node/vote_journal.rs-8-
+./src/node/vote_journal.rs-9-use crate::consensus::parlia::vote::{VoteData, VoteEnvelope};
+./src/node/vote_journal.rs-10-
+./src/node/vote_journal.rs-11-/// Maximum number of recent vote entries to keep in memory and on disk.
+./src/node/vote_journal.rs-12-const MAX_RECENT_ENTRIES: usize = 512;
+./src/node/vote_journal.rs:13:/// Scope for malicious vote slashing checks (in blocks).
+./src/node/vote_journal.rs-14-pub const MALICIOUS_VOTE_SLASH_SCOPE: u64 = 256;
+./src/node/vote_journal.rs-15-/// Upper bound window for forward-looking rule checks.
+./src/node/vote_journal.rs-16-pub const UPPER_LIMIT_OF_VOTE_BLOCK_NUMBER: u64 = 11; // keep consistent with BSC
+./src/node/vote_journal.rs-17-
+./src/node/vote_journal.rs-18-/// Simple LRU-like cache keyed by `target_number` with FIFO eviction.
+./src/node/vote_journal.rs-19-#[derive(Default)]
+./src/node/vote_journal.rs-20-struct VoteDataLru {
+./src/node/vote_journal.rs-21-    capacity: usize,
+./src/node/vote_journal.rs-22-    order: VecDeque<u64>,
+./src/node/vote_journal.rs-23-    map: HashMap<u64, VoteData>,
+./src/node/vote_journal.rs-24-}
+./src/node/vote_journal.rs-25-
+./src/node/vote_journal.rs-26-impl VoteDataLru {
+./src/node/vote_journal.rs-27-    fn new(capacity: usize) -> Self { Self { capacity, order: VecDeque::new(), map: HashMap::new() } }
+./src/node/vote_journal.rs-28-
+--
+./src/node/network/block_import/service.rs-241-                        // concurrent forks are routine.
+./src/node/network/block_import/service.rs-242-                        //
+./src/node/network/block_import/service.rs-243-                        // This aligns with geth's behavior: geth's fetcher only
+./src/node/network/block_import/service.rs-244-                        // drops a peer when header verification fails
+./src/node/network/block_import/service.rs-245-                        // (verifyHeader), never when block execution fails
+./src/node/network/block_import/service.rs:246:                        // (insertChain). Truly malicious peers are still caught by
+./src/node/network/block_import/service.rs-247-                        // the network layer's BadMessage / BadProtocol penalties.
+./src/node/network/block_import/service.rs-248-                        tracing::debug!(
+./src/node/network/block_import/service.rs-249-                            target: "bsc::block_import",
+./src/node/network/block_import/service.rs-250-                            block_hash = %header.hash_slow(),
+./src/node/network/block_import/service.rs-251-                            block_number = header.number,
+./src/node/network/block_import/service.rs-252-                            %validation_error,
+./src/node/network/block_import/service.rs-253-                            peer = %peer_id,
+./src/node/network/block_import/service.rs-254-                            "New payload returned Invalid - not penalizing peer"
+./src/node/network/block_import/service.rs-255-                        );
+./src/node/network/block_import/service.rs-256-                        None
+./src/node/network/block_import/service.rs-257-                    }
+./src/node/network/block_import/service.rs-258-                    PayloadStatusEnum::Syncing => {
+./src/node/network/block_import/service.rs-259-                        // Parent block is missing. Launch fork-aware ancestor
+./src/node/network/block_import/service.rs-260-                        // recovery rather than a naive range fetch + premature
+./src/node/network/block_import/service.rs-261-                        // FCU. The recovery task also owns the final FCU.
+--
+./src/system_contracts/abi.rs-3978-    ],
+./src/system_contracts/abi.rs-3979-    "anonymous": false
+./src/system_contracts/abi.rs-3980-  },
+./src/system_contracts/abi.rs-3981-  {
+./src/system_contracts/abi.rs-3982-    "type": "event",
+./src/system_contracts/abi.rs:3983:    "name": "maliciousVoteSlashed",
+./src/system_contracts/abi.rs-3984-    "inputs": [
+./src/system_contracts/abi.rs-3985-      {
+./src/system_contracts/abi.rs-3986-        "name": "voteAddrSlice",
+./src/system_contracts/abi.rs-3987-        "type": "bytes32",
+./src/system_contracts/abi.rs-3988-        "indexed": true,
+./src/system_contracts/abi.rs-3989-        "internalType": "bytes32"
+./src/system_contracts/abi.rs-3990-      }
+./src/system_contracts/abi.rs-3991-    ],
+./src/system_contracts/abi.rs-3992-    "anonymous": false
+./src/system_contracts/abi.rs-3993-  },
+./src/system_contracts/abi.rs-3994-  {
+./src/system_contracts/abi.rs-3995-    "type": "event",
+./src/system_contracts/abi.rs-3996-    "name": "paramChange",
+./src/system_contracts/abi.rs-3997-    "inputs": [
+./src/system_contracts/abi.rs-3998-      {
+--
+./src/system_contracts/abi.rs-4945-        ],
+./src/system_contracts/abi.rs-4946-        "stateMutability": "view"
+./src/system_contracts/abi.rs-4947-    },
+./src/system_contracts/abi.rs-4948-    {
+./src/system_contracts/abi.rs-4949-        "type": "function",
+./src/system_contracts/abi.rs:4950:        "name": "maliciousVoteSlash",
+./src/system_contracts/abi.rs-4951-        "inputs": [
+./src/system_contracts/abi.rs-4952-            {
+./src/system_contracts/abi.rs-4953-                "name": "voteAddress",
+./src/system_contracts/abi.rs-4954-                "type": "bytes",
+./src/system_contracts/abi.rs-4955-                "internalType": "bytes"
+./src/system_contracts/abi.rs-4956-            }
+./src/system_contracts/abi.rs-4957-        ],
+./src/system_contracts/abi.rs-4958-        "outputs": [],
+./src/system_contracts/abi.rs-4959-        "stateMutability": "nonpayable"
+./src/system_contracts/abi.rs-4960-    },
+./src/system_contracts/abi.rs-4961-    {
+./src/system_contracts/abi.rs-4962-        "type": "function",
+./src/system_contracts/abi.rs-4963-        "name": "maxElectedValidators",
+./src/system_contracts/abi.rs-4964-        "inputs": [],
+./src/system_contracts/abi.rs-4965-        "outputs": [
+--
+./src/consensus/parlia/malicious_vote_monitor.rs-2-//!
+./src/consensus/parlia/malicious_vote_monitor.rs-3-//! Detects voting rule violations for BSC Parlia fast-finality:
+./src/consensus/parlia/malicious_vote_monitor.rs-4-//! - **Rule 1**: A validator must not publish two distinct votes for the same height.
+./src/consensus/parlia/malicious_vote_monitor.rs-5-//! - **Rule 2**: A validator must not vote within the span of its other votes.
+./src/consensus/parlia/malicious_vote_monitor.rs-6-//!
+./src/consensus/parlia/malicious_vote_monitor.rs:7://! Ported from geth `core/monitor/malicious_vote_monitor.go`.
+./src/consensus/parlia/malicious_vote_monitor.rs-8-
+./src/consensus/parlia/malicious_vote_monitor.rs-9-use std::collections::HashMap;
+./src/consensus/parlia/malicious_vote_monitor.rs-10-
+./src/consensus/parlia/malicious_vote_monitor.rs-11-use alloy_primitives::BlockNumber;
+./src/consensus/parlia/malicious_vote_monitor.rs-12-use lru::LruCache;
+./src/consensus/parlia/malicious_vote_monitor.rs-13-use std::num::NonZero;
+./src/consensus/parlia/malicious_vote_monitor.rs-14-
+./src/consensus/parlia/malicious_vote_monitor.rs-15-use super::vote::{VoteAddress, VoteEnvelope};
+./src/consensus/parlia/malicious_vote_monitor.rs-16-
+./src/consensus/parlia/malicious_vote_monitor.rs-17-/// Maximum number of recent votes to track per validator.
+./src/consensus/parlia/malicious_vote_monitor.rs-18-const MAX_SIZE_OF_RECENT_ENTRY: usize = 512;
+./src/consensus/parlia/malicious_vote_monitor.rs-19-
+
+=== [D] FINALIZED monotonik? (jalur engine setelah get_finalized_number_and_hash) ===
+
+=== [E] apakah vote pool menyentuh snapshot/justified? (kalau ya, batas struktural gugur) ===
+src/consensus/parlia/snapshot.rs:62:    pub vote_data: VoteData,
+src/consensus/parlia/snapshot.rs:134:            vote_data: Default::default(),
+src/consensus/parlia/snapshot.rs:356:            let has_existing_attestation = self.vote_data.source_number != 0
+src/consensus/parlia/snapshot.rs:357:                || self.vote_data.source_hash != BlockHash::ZERO
+src/consensus/parlia/snapshot.rs:358:                || self.vote_data.target_number != 0
+src/consensus/parlia/snapshot.rs:359:                || self.vote_data.target_hash != BlockHash::ZERO;
+src/consensus/parlia/snapshot.rs:361:                self.vote_data.target_number = att.data.target_number;
+src/consensus/parlia/snapshot.rs:362:                self.vote_data.target_hash = att.data.target_hash;
+src/consensus/parlia/snapshot.rs:364:                self.vote_data = att.data;
+src/consensus/parlia/snapshot.rs:477:        if self.vote_data.source_number > 0 {
+src/consensus/parlia/snapshot.rs:478:            self.vote_data.source_number
+src/consensus/parlia/snapshot.rs:740:        let vote_data = VoteData {
+src/consensus/parlia/snapshot.rs:746:        let attestation = VoteAttestation::new_with_vote_data(vote_data);
+src/consensus/parlia/snapshot.rs:750:            parent_hash: vote_data.target_hash,
+src/consensus/parlia/snapshot.rs:755:        assert_eq!(snapshot.vote_data, vote_data);
+src/consensus/parlia/snapshot.rs:765:        snapshot.vote_data = VoteData {
+src/consensus/parlia/snapshot.rs:772:        let vote_data = VoteData {
+src/consensus/parlia/snapshot.rs:778:        let attestation = VoteAttestation::new_with_vote_data(vote_data);
+src/consensus/parlia/snapshot.rs:782:            parent_hash: vote_data.target_hash,
+src/consensus/parlia/snapshot.rs:787:        assert_eq!(snapshot.vote_data.source_number, 8);
+src/consensus/parlia/snapshot.rs:788:        assert_eq!(snapshot.vote_data.source_hash, BlockHash::from([3u8; 32]));
+src/consensus/parlia/snapshot.rs:789:        assert_eq!(snapshot.vote_data.target_number, 20);
+src/consensus/parlia/snapshot.rs:790:        assert_eq!(snapshot.vote_data.target_hash, BlockHash::from([2u8; 32]));
+src/consensus/parlia/snapshot.rs:800:        snapshot.vote_data = VoteData {
+src/consensus/parlia/snapshot.rs:807:        let vote_data = VoteData {
+src/consensus/parlia/snapshot.rs:813:        let attestation = VoteAttestation::new_with_vote_data(vote_data);
+src/consensus/parlia/snapshot.rs:817:            parent_hash: vote_data.target_hash,
+src/consensus/parlia/snapshot.rs:822:        assert_eq!(snapshot.vote_data, vote_data);
+./src/rpc/parlia.rs:75:        // Convert vote_data to attestation format (PascalCase to match geth-bsc)
+./src/rpc/parlia.rs:76:        let attestation = if snapshot.vote_data.target_number > 0 {

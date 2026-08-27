@@ -1,0 +1,107 @@
+        // Prepare aggregated vote signature and vote bitset
+        let mut unique_by_addr: std::collections::HashMap<VoteAddress, VoteSignature> =
+            std::collections::HashMap::new();
+        for vote in votes.iter() {
+            // Only keep votes from validators in parent snapshot
+            if target_header_parent_snap
+                .validators_map
+                .values()
+                .any(|vi| vi.vote_addr == vote.vote_address)
+            {
+                // If the same address appears multiple times, keep the first one (stable and deterministic)
+                unique_by_addr.entry(vote.vote_address).or_insert(vote.signature);
+            } else {
+                tracing::debug!(target: "parlia::consensus", "skip vote not in parent snapshot, vote_address={:?}", vote.vote_address);
+            }
+        }
+        // Build a stable sequence based on the index of validators in parent snapshot (although BLS aggregation order is irrelevant, it is convenient for debugging and consistency)
+        let mut ordered_unique: Vec<(u64, VoteAddress, VoteSignature)> = Vec::new();
+        for info in target_header_parent_snap.validators_map.values() {
+            let vote_addr = info.vote_addr;
+            if let Some(sig) = unique_by_addr.get(&vote_addr) {
+                ordered_unique.push((info.index, vote_addr, *sig));
+            }
+        }
+        // Must satisfy 2/3 threshold
+        let validators_len = target_header_parent_snap.validators.len();
+        let quorum = usize::div_ceil(validators_len * 2, 3);
+        if ordered_unique.len() < quorum {
+            tracing::debug!(target: "parlia::consensus", "not enough unique votes after filtering, have={}, need={}", ordered_unique.len(), quorum);
+            return Ok(()); // If not enough unique votes, do not append attestation
+        }
+        // Aggregate signatures
+        let sigs: Vec<blst::min_pk::Signature> = ordered_unique
+            .iter()
+            .map(|(_, _, sig)| blst::min_pk::Signature::from_bytes(sig.as_slice()).unwrap())
+            .collect();
+        let sigs_ref: Vec<&blst::min_pk::Signature> = sigs.iter().collect();
+        let aggregate = blst::min_pk::AggregateSignature::aggregate(&sigs_ref, false)
+            .map_err(|_| ParliaConsensusError::AggregateSignatureError)?;
+        attestation.agg_signature.copy_from_slice(&aggregate.to_signature().to_bytes());
+        // Build vote bitset (strictly equal to the number of aggregated signatures)
+        for (index, vote_addr, _) in ordered_unique.iter() {
+            // index in snapshot is 1-based, the vote bitset offset is index-1
+            attestation.vote_address_set |= 1 << (index - 1);
+            // Tolerance: if there are more than 64 validators in history, this needs to be changed to a larger bit set type; currently BSC limits 64
+            let _ = vote_addr; // Only used for explanation
+        }
+        // Strict consistency check: the number of 1s in the vote bitset must be equal to the number of aggregated signatures
+        let ones = attestation.vote_address_set.count_ones() as usize;
+        if ones != ordered_unique.len() {
+            tracing::debug!(target: "parlia::consensus", "vote bitset count mismatch, ones={}, sigs={}", ones, ordered_unique.len());
+            return Err(ParliaConsensusError::InvalidAttestationVoteCount {
+                got: ones as u32,
+                expected: ordered_unique.len() as u32,
+            });
+        }
+        // Append attestation to header extra field.
+        let mut extra_data = current_header.extra_data.to_vec();
+        let buf = alloy_rlp::encode(&attestation);
+        extra_data.extend_from_slice(buf.as_ref());
+        current_header.extra_data = alloy_primitives::Bytes::from(extra_data);
+
+        // Update metric: successfully assembled vote attestation
+        use crate::metrics::{BscFinalityMetrics, BscVoteMetrics};
+        use once_cell::sync::Lazy;
+        static VOTE_METRICS: Lazy<BscVoteMetrics> = Lazy::new(BscVoteMetrics::default);
+        static FINALITY_METRICS: Lazy<BscFinalityMetrics> = Lazy::new(BscFinalityMetrics::default);
+        VOTE_METRICS.votes_attested_total.increment(votes.len() as u64);
+
+        // Record normal-path finality latency: time from the source (finalized) block's
+        // millisecond timestamp to when this attestation is assembled.
+        // Equivalent to chain/finalized/latency/normal in geth (measured at assembly
+        // time; justified_hash == source_hash == the block now being finalized).
+        if let Some(source_header) =
+            crate::shared::get_canonical_header_by_number(justified_number)
+        {
+            let now_ms = SystemTime::now()
+                .duration_since(SystemTime::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_millis() as u64;
+            let block_ms = calculate_millisecond_timestamp(&source_header);
+            FINALITY_METRICS
+                .finalized_latency_normal_ms
+                .set(now_ms.saturating_sub(block_ms) as f64);
+        }
+
+        debug!(
+            "Succeed to assemble vote attestation, votes={}, attestation={:?}",
+            votes.len(),
+            attestation
+        );
+
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::chainspec::BscChainSpec;
+    use crate::hardforks::bsc::BscHardfork;
+    use reth_chainspec::{ChainSpecBuilder, ForkCondition};
+
+    #[test]
+    fn pre_luban_non_epoch_rejects_extra_validator_bytes() {
+        let chain_spec = Arc::new(BscChainSpec::from(ChainSpecBuilder::mainnet().build()));
+        let parlia = Parlia::new(chain_spec, 200);

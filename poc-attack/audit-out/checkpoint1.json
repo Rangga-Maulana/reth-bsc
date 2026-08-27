@@ -1,0 +1,1 @@
+{"phase":"checkpoint1","finalized_before":2000,"finalized_after":2001,"validators":3,"quorum":2,"genesis":"/workspaces/reth-bsc/poc-attack/node-deploy/genesis/genesis.json"}

@@ -1,0 +1,154 @@
+=== [1] titik flip post-merge (blok 1..15 + latest) ===
+0x1: ts=0x6a8f1dba wd=null
+0x2: ts=0x6a8f1dc4 wd=null
+0x3: ts=0x6a8f1dc7 wd=null
+0x4: ts=0x6a8f1dca wd=null
+0x5: ts=0x6a8f1dcd wd=null
+0x6: ts=0x6a8f1dd0 wd=null
+0x7: ts=0x6a8f1dd3 wd=null
+0x8: ts=0x6a8f1dd6 wd=array
+0x9: ts=0x6a8f1dd6 wd=array
+0xa: ts=0x6a8f1dd6 wd=array
+0xb: ts=0x6a8f1dd7 wd=array
+0xc: ts=0x6a8f1dd7 wd=array
+0xd: ts=0x6a8f1dd8 wd=array
+0xe: ts=0x6a8f1dd8 wd=array
+0xf: ts=0x6a8f1dd9 wd=array
+latest: ts=0x6a8f2343 wd=array
+
+=== [2] Override di config.toml ===
+(tidak ada)
+
+=== [3] cmdline geth hidup (cari --override) ===
+/workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth0 --config /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/config.toml --datadir /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0 --nodekey /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/geth/nodekey --rpc.allow-unprotected-txs --allow-insecure-unlock --ws --ws.addr 0.0.0.0 --ws.port 8545 --http --http.addr 0.0.0.0 --http.port 8545 --http.corsdomain * --metrics --metrics.addr localhost --metrics.port 6060 --pprof --pprof.addr localhost --pprof.port 7060 --gcmode full --syncmode full --monitor.maliciousvote --rialtohash 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee --override.passedforktime 1787764173 --override.lorentz 1787764173 --override.maxwell 1787764173 --override.fermi 1787764173 --override.osaka 1787764173 --override.mendel 1787764173 --override.pasteur 1787764183 --override.immutabilitythreshold 2048 --override.breatheblockinterval 1200 --override.minforblobrequest 576 --override.defaultextrareserve 32 --mine --vote --unlock 0xbcdd0d2cda5f6423e57b6a4dcd75decbe31aecf0 --miner.etherbase 0xbcdd0d2cda5f6423e57b6a4dcd75decbe31aecf0 --password /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/password.txt --blspassword /workspaces/reth-bsc/poc-attack/node-deploy/.local/node0/password.txt
+/workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth1 --config /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/config.toml --datadir /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1 --nodekey /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/geth/nodekey --rpc.allow-unprotected-txs --allow-insecure-unlock --ws --ws.addr 0.0.0.0 --ws.port 8547 --http --http.addr 0.0.0.0 --http.port 8547 --http.corsdomain * --metrics --metrics.addr localhost --metrics.port 6062 --pprof --pprof.addr localhost --pprof.port 7062 --gcmode full --syncmode full --monitor.maliciousvote --rialtohash 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee --override.passedforktime 1787764173 --override.lorentz 1787764173 --override.maxwell 1787764173 --override.fermi 1787764173 --override.osaka 1787764173 --override.mendel 1787764173 --override.pasteur 1787764183 --override.immutabilitythreshold 2048 --override.breatheblockinterval 1200 --override.minforblobrequest 576 --override.defaultextrareserve 32 --mine --vote --unlock 0xbbd1acc20bd8304309d31d8fd235210d0efc049d --miner.etherbase 0xbbd1acc20bd8304309d31d8fd235210d0efc049d --password /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/password.txt --blspassword /workspaces/reth-bsc/poc-attack/node-deploy/.local/node1/password.txt
+/workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth2 --config /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/config.toml --datadir /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2 --nodekey /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/geth/nodekey --rpc.allow-unprotected-txs --allow-insecure-unlock --ws --ws.addr 0.0.0.0 --ws.port 8549 --http --http.addr 0.0.0.0 --http.port 8549 --http.corsdomain * --metrics --metrics.addr localhost --metrics.port 6064 --pprof --pprof.addr localhost --pprof.port 7064 --gcmode full --syncmode full --monitor.maliciousvote --rialtohash 0xece462446f621a7dbba4cb2bb1e04f74e3b861274511c6417146fbca9acdfdee --override.passedforktime 1787764173 --override.lorentz 1787764173 --override.maxwell 1787764173 --override.fermi 1787764173 --override.osaka 1787764173 --override.mendel 1787764173 --override.pasteur 1787764183 --override.immutabilitythreshold 2048 --override.breatheblockinterval 1200 --override.minforblobrequest 576 --override.defaultextrareserve 32 --mine --vote --unlock 0x5e2a531a825d8b61bcc305a35a7433e9a8920f0f --miner.etherbase 0x5e2a531a825d8b61bcc305a35a7433e9a8920f0f --password /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/password.txt --blspassword /workspaces/reth-bsc/poc-attack/node-deploy/.local/node2/password.txt
+
+=== [4] siapa menulis/membaca hardforkTime/Override ===
+76:    passedHardforkTime=$(expr $(date +%s) + ${PASSED_FORK_DELAY})
+77:    echo "passedHardforkTime "${passedHardforkTime} > ${workspace}/.local/hardforkTime.txt
+89:        cp ${workspace}/.local/hardforkTime.txt ./
+102:    rm -f ${workspace}/.local/hardforkTime.txt
+220:        --override.passedforktime ${PassedForkTime} \
+221:        --override.lorentz ${PassedForkTime} \
+222:        --override.maxwell ${PassedForkTime} \
+223:        --override.fermi ${PassedForkTime} \
+224:        --override.osaka ${PassedForkTime} \
+225:        --override.mendel ${PassedForkTime} \
+226:        --override.pasteur ${LastHardforkTime} \
+227:        --override.immutabilitythreshold ${FullImmutabilityThreshold} \
+228:        --override.breatheblockinterval ${BreatheBlockInterval} \
+229:        --override.minforblobrequest ${MinBlocksForBlobRequests} \
+230:        --override.defaultextrareserve ${DefaultExtraReserveForBlobRequests} \
+236:    PassedForkTime=`cat ${workspace}/.local/node0/hardforkTime.txt|grep passedHardforkTime|awk -F" " '{print $NF}'`
+
+=== [5] prepare_config + start_node FULL ===
+function prepare_config() {
+    rm -f ${workspace}/genesis/validators.conf
+
+    passedHardforkTime=$(expr $(date +%s) + ${PASSED_FORK_DELAY})
+    echo "passedHardforkTime "${passedHardforkTime} > ${workspace}/.local/hardforkTime.txt
+    initHolders=${INIT_HOLDER}
+    for ((i = 0; i < size; i++)); do
+        for f in ${workspace}/.local/validator${i}/keystore/*; do
+            cons_addr="0x$(cat ${f} | jq -r .address)"
+            initHolders=${initHolders}","${cons_addr}
+            fee_addr=${cons_addr}
+        done
+
+        targetDir=${workspace}/.local/node${i}
+        mkdir -p ${targetDir} && cd ${targetDir}
+        cp ${workspace}/keys/password.txt ./
+        cp ${workspace}/.local/hardforkTime.txt ./
+        bbcfee_addrs=${fee_addr}
+        powers="0x000001d1a94a2000" #2000000000000
+        mv ${workspace}/.local/bls${i}/bls ./ && rm -rf ${workspace}/.local/bls${i}
+        vote_addr=0x$(cat ./bls/keystore/*json | jq .pubkey | sed 's/"//g')
+        echo "${cons_addr},${bbcfee_addrs},${fee_addr},${powers},${vote_addr}" >> ${workspace}/genesis/validators.conf
+        if [ ${EnableSentryNode} = true ]; then
+            mkdir -p ${workspace}/.local/sentry${i}
+        fi
+    done
+    if [ ${EnableFullNode} = true ]; then
+        mkdir -p ${workspace}/.local/fullnode0
+    fi
+    rm -f ${workspace}/.local/hardforkTime.txt
+
+    cd ${workspace}/genesis/
+    git checkout HEAD contracts
+    sed -i -e  's/alreadyInit = true;/turnLength = 16;alreadyInit = true;/' ${workspace}/genesis/contracts/BSCValidatorSet.sol
+    sed -i -e  's/public onlyCoinbase onlyZeroGasPrice {/public onlyCoinbase onlyZeroGasPrice {if (block.number < 2000) return;/' ${workspace}/genesis/contracts/BSCValidatorSet.sol
+    
+    poetry run python -m scripts.generate generate-validators
+    poetry run python -m scripts.generate generate-init-holders "${initHolders}"
+    poetry run python -m scripts.generate dev \
+      --dev-chain-id "${CHAIN_ID}" \
+      --init-burn-ratio "1000" \
+      --init-felony-slash-scope "60" \
+      --breathe-block-interval "10 minutes" \
+      --block-interval "3 seconds" \
+      --stake-hub-protector "${INIT_HOLDER}" \
+      --unbond-period "2 minutes" \
+      --downtime-jail-time "2 minutes" \
+      --felony-jail-time "3 minutes" \
+      --misdemeanor-threshold "50" \
+      --felony-threshold "150" \
+      --init-voting-period "2 minutes / BLOCK_INTERVAL" \
+      --init-min-period-after-quorum "uint64(1 minutes / BLOCK_INTERVAL)" \
+      --governor-protector "${INIT_HOLDER}" \
+      --init-minimal-delay "1 minutes" \
+      --token-recover-portal-protector "${INIT_HOLDER}"
+    cp genesis-dev.json genesis.json
+}
+
+function initNetwork() {
+    cd ${workspace}
+    for ((i = 0; i < size; i++)); do
+        mkdir ${workspace}/.local/node${i}/geth
+        cp ${workspace}/keys/validator-nodekey${i} ${workspace}/.local/node${i}/geth/nodekey
+}
+
+function start_node() {
+    local type=$1       # node | sentry | full
+    local idx=$2        # index (validator/sentry)，full default 0
+    local datadir=$3
+    local geth_bin=$4
+    local cons_addr=$5
+    local http_port=$6
+    local ws_port=$7
+    local metrics_port=$8
+    local pprof_port=$9
+
+    # update `config` in genesis.json
+    # ${workspace}/.local/node${i}/geth${i} dumpgenesis --datadir ${workspace}/.local/node${i} | jq . > ${workspace}/.local/node${i}/genesis.json
+    nohup ${geth_bin} --config ${datadir}/config.toml \
+        --datadir ${datadir} \
+        --nodekey ${datadir}/geth/nodekey \
+        --rpc.allow-unprotected-txs --allow-insecure-unlock \
+        --ws --ws.addr 0.0.0.0 --ws.port ${ws_port} \
+        --http --http.addr 0.0.0.0 --http.port ${http_port} --http.corsdomain "*" \
+        --metrics --metrics.addr localhost --metrics.port ${metrics_port} \
+        --pprof --pprof.addr localhost --pprof.port ${pprof_port} \
+        --gcmode ${gcmode} --syncmode full --monitor.maliciousvote \
+        --rialtohash ${rialtoHash} \
+        --override.passedforktime ${PassedForkTime} \
+        --override.lorentz ${PassedForkTime} \
+        --override.maxwell ${PassedForkTime} \
+        --override.fermi ${PassedForkTime} \
+        --override.osaka ${PassedForkTime} \
+        --override.mendel ${PassedForkTime} \
+        --override.pasteur ${LastHardforkTime} \
+        --override.immutabilitythreshold ${FullImmutabilityThreshold} \
+        --override.breatheblockinterval ${BreatheBlockInterval} \
+        --override.minforblobrequest ${MinBlocksForBlobRequests} \
+        --override.defaultextrareserve ${DefaultExtraReserveForBlobRequests} \
+        $( [ "${type}" = "node" ] && echo "--mine --vote --unlock ${cons_addr} --miner.etherbase ${cons_addr} --password ${datadir}/password.txt --blspassword ${datadir}/password.txt" ) \
+        >> ${datadir}/bsc-node.log 2>&1 &
+}
+
+function native_start() {
+    PassedForkTime=`cat ${workspace}/.local/node0/hardforkTime.txt|grep passedHardforkTime|awk -F" " '{print $NF}'`
+    LastHardforkTime=$(expr ${PassedForkTime} + ${LAST_FORK_MORE_DELAY})
+    rialtoHash=`cat ${workspace}/.local/node0/init.log|grep "Successfully wrote genesis state"|awk -F"hash=" '{print $NF}'|awk '{print $1}'`
+
+    for ((i=0; i<size; i++)); do
